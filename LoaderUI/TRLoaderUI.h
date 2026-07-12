@@ -1835,6 +1835,130 @@ inline void hideFooterControlsShared (const std::initializer_list<juce::Componen
     }
 }
 
+inline constexpr int kLoaderFooterMixValueWidthPx = 56;
+inline constexpr int kLoaderFooterDbValueWidthPx  = 66;
+
+inline juce::Rectangle<int> makeLoaderFooterValueArea (const juce::Rectangle<int>& barBounds,
+                                                       int valueWidthPx)
+{
+    return { barBounds.getRight() + 4, barBounds.getY(), valueWidthPx, barBounds.getHeight() };
+}
+
+inline juce::Rectangle<int> makeExpandedLoaderFooterValueArea (int panelRight,
+                                                               const juce::Rectangle<int>& barBounds)
+{
+    return { barBounds.getRight() + 10, barBounds.getY() - 2,
+             juce::jmax (0, panelRight - barBounds.getRight() - 10),
+             barBounds.getHeight() + 4 };
+}
+
+template <typename DualMixBar, typename ComboFontFn, typename DbFormatFn, typename LimFormatFn>
+inline void paintLoaderFooterGlobalControls (juce::Graphics& g,
+                                             const TRScheme& scheme,
+                                             bool footerExpanded,
+                                             juce::Rectangle<int> footerPanelArea,
+                                             juce::Rectangle<int> footerTitleArea,
+                                             juce::ComboBox& routeCombo,
+                                             juce::ComboBox& matchCombo,
+                                             juce::ComboBox& mixModeCombo,
+                                             juce::ComboBox& limModeCombo,
+                                             juce::ComboBox& invPolCombo,
+                                             juce::ComboBox& invStrCombo,
+                                             juce::Slider& globalMixSlider,
+                                             DualMixBar& dualMixBar,
+                                             juce::Slider& globalOutputSlider,
+                                             juce::Slider& limThresholdSlider,
+                                             const juce::String& matchLabel,
+                                             const juce::String& cachedMixTextFull,
+                                             const juce::String& cachedMixTextShort,
+                                             const juce::String& cachedMixIntOnly,
+                                             ComboFontFn&& getComboFont,
+                                             DbFormatFn&& formatDb,
+                                             LimFormatFn&& formatLim)
+{
+    if (footerExpanded && ! footerTitleArea.isEmpty())
+        drawLoaderFooterTitle (g, scheme, footerTitleArea);
+
+    auto drawFooterComboLabel = [&] (juce::ComboBox& combo, const juce::String& text)
+    {
+        drawLoaderComboTopLabel (g, scheme, combo, text, getComboFont (combo));
+    };
+
+    drawFooterComboLabel (routeCombo, "ROUTE");
+    drawFooterComboLabel (matchCombo, matchLabel);
+    drawFooterComboLabel (mixModeCombo, "MIX");
+
+    if (globalMixSlider.isVisible())
+    {
+        const auto mixBounds = globalMixSlider.getBounds();
+        if (! footerExpanded)
+            drawLoaderSmallTopLabel (g, scheme, mixBounds.withHeight (16).translated (0, -18), "MIX");
+
+        const auto txt = juce::String (juce::roundToInt (globalMixSlider.getValue() * 100.0)) + "%";
+        if (footerExpanded)
+            drawLoaderValueLegend (g, scheme,
+                                   makeExpandedLoaderFooterValueArea (footerPanelArea.getRight(), mixBounds),
+                                   txt + " MIX", txt + " MIX", txt);
+        else
+            drawLoaderCompactValue (g, scheme,
+                                    makeLoaderFooterValueArea (mixBounds, kLoaderFooterMixValueWidthPx),
+                                    txt);
+    }
+    else if (dualMixBar.isVisible())
+    {
+        const auto mixBounds = dualMixBar.getBounds();
+        if (! footerExpanded)
+            drawLoaderSmallTopLabel (g, scheme, mixBounds.withHeight (16).translated (0, -18), "MIX");
+
+        if (footerExpanded)
+            drawLoaderValueLegend (g, scheme,
+                                   makeExpandedLoaderFooterValueArea (footerPanelArea.getRight(), mixBounds),
+                                   cachedMixTextFull + " MIX", cachedMixTextShort + " MIX", cachedMixIntOnly);
+        else
+            drawLoaderCompactValue (g, scheme,
+                                    makeLoaderFooterValueArea (mixBounds, kLoaderFooterMixValueWidthPx),
+                                    cachedMixIntOnly);
+    }
+
+    if (globalOutputSlider.isVisible())
+    {
+        const auto outBounds = globalOutputSlider.getBounds();
+        if (! footerExpanded)
+            drawLoaderSmallTopLabel (g, scheme, outBounds.withHeight (16).translated (0, -18), "OUTPUT");
+
+        const auto outTxt = formatDb ((float) globalOutputSlider.getValue());
+        if (footerExpanded)
+            drawLoaderValueLegend (g, scheme,
+                                   makeExpandedLoaderFooterValueArea (footerPanelArea.getRight(), outBounds),
+                                   outTxt + " OUT", outTxt + " OUT", outTxt);
+        else
+            drawLoaderCompactValue (g, scheme,
+                                    makeLoaderFooterValueArea (outBounds, kLoaderFooterDbValueWidthPx),
+                                    outTxt);
+    }
+
+    if (limThresholdSlider.isVisible())
+    {
+        const auto limBounds = limThresholdSlider.getBounds();
+        if (! footerExpanded)
+            drawLoaderSmallTopLabel (g, scheme, limBounds.withHeight (16).translated (0, -18), "LIM");
+
+        const auto limTxt = formatLim ((float) limThresholdSlider.getValue());
+        if (footerExpanded)
+            drawLoaderValueLegend (g, scheme,
+                                   makeExpandedLoaderFooterValueArea (footerPanelArea.getRight(), limBounds),
+                                   limTxt + " LIM", limTxt + " LIM", limTxt);
+        else
+            drawLoaderCompactValue (g, scheme,
+                                    makeLoaderFooterValueArea (limBounds, kLoaderFooterDbValueWidthPx),
+                                    limTxt);
+    }
+
+    drawFooterComboLabel (limModeCombo, "LIMIT");
+    drawFooterComboLabel (invPolCombo, "INV POL");
+    drawFooterComboLabel (invStrCombo, "INV STR");
+}
+
 inline void layoutHeaderAlignButtonShared (juce::Component& alignButton,
                                            int titleX,
                                            int titleWidth)
