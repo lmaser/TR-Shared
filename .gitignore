@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.obj
+*.pdb
+*.ilk
+*.log
+*.tmp
+*.wav
+*.zip
+.vs/
+Builds/
+build/
+out/
+analysis_out/
