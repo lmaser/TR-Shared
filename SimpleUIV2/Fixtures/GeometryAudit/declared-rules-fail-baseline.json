@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "profile": "simple-rules",
+  "width": 448,
+  "height": 560,
+  "regions": [
+    {"id":"root","x":0,"y":0,"width":448,"height":560},
+    {"id":"task-tab-main","x":20,"y":68,"width":202,"height":36},
+    {"id":"task-tab-i-o","x":226,"y":68,"width":202,"height":36},
+    {"id":"visual-signature","x":20,"y":110,"width":408,"height":72},
+    {"id":"signature-baseline","x":20,"y":142,"width":408,"height":2},
+    {"id":"task-viewport","x":20,"y":330,"width":408,"height":210}
+  ],
+  "rules": [
+    {"kind":"same-centre-y","ids":["signature-baseline","visual-signature"]}
+  ]
+}

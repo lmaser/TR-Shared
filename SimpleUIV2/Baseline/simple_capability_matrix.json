@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "plugins": [
+    {
+      "plugin": "FREQ-TR",
+      "editor": {
+        "architecture": "simple-ui-v2",
+        "cppLines": 327,
+        "headerLines": 20,
+        "attachmentMembers": 0,
+        "minWidth": 448,
+        "minHeight": 560,
+        "maxWidthExpression": "448",
+        "maxHeightExpression": "560"
+      },
+      "parameterCounts": {
+        "apvtsTotal": 60,
+        "musicalApvts": 60,
+        "uiLegacy": 0,
+        "retiredUi": 9,
+        "nonApvtsMusicalState": 2
+      },
+      "capabilities": {
+        "sidechain": true,
+        "modHarm": true,
+        "dualFilter": true,
+        "mixSend": true,
+        "chaosFilter": true,
+        "chaosDelay": true,
+        "limiter": true,
+        "midiControl": true,
+        "grain": false,
+        "nonApvtsMusicalState": [
+          "midiDelayMs",
+          "midiPort"
+        ],
+        "promptFunctions": [
+          "align",
+          "filter-options",
+          "latency-options",
+          "sidechain-options"
+        ]
+      }
+    },
+    {
+      "plugin": "DISP-TR",
+      "editor": {
+        "architecture": "simple-ui-v2",
+        "cppLines": 272,
+        "headerLines": 20,
+        "attachmentMembers": 0,
+        "minWidth": 448,
+        "minHeight": 560,
+        "maxWidthExpression": "448",
+        "maxHeightExpression": "560"
+      },
+      "parameterCounts": {
+        "apvtsTotal": 51,
+        "musicalApvts": 51,
+        "uiLegacy": 0,
+        "retiredUi": 9,
+        "nonApvtsMusicalState": 2
+      },
+      "capabilities": {
+        "sidechain": true,
+        "modHarm": true,
+        "dualFilter": true,
+        "mixSend": true,
+        "chaosFilter": true,
+        "chaosDelay": true,
+        "limiter": true,
+        "midiControl": true,
+        "grain": false,
+        "nonApvtsMusicalState": [
+          "midiDelayMs",
+          "midiPort"
+        ],
+        "promptFunctions": [
+          "filter-options",
+          "mod-options"
+        ]
+      }
+    },
+    {
+      "plugin": "ECHO-TR",
+      "editor": {
+        "architecture": "simple-ui-v2",
+        "cppLines": 342,
+        "headerLines": 19,
+        "attachmentMembers": 0,
+        "minWidth": 448,
+        "minHeight": 560,
+        "maxWidthExpression": "448",
+        "maxHeightExpression": "560"
+      },
+      "parameterCounts": {
+        "apvtsTotal": 74,
+        "musicalApvts": 74,
+        "uiLegacy": 0,
+        "retiredUi": 9,
+        "nonApvtsMusicalState": 2
+      },
+      "capabilities": {
+        "sidechain": true,
+        "modHarm": true,
+        "dualFilter": true,
+        "mixSend": true,
+        "chaosFilter": true,
+        "chaosDelay": true,
+        "limiter": true,
+        "midiControl": true,
+        "grain": true,
+        "nonApvtsMusicalState": [
+          "midiDelayMs",
+          "midiPort"
+        ],
+        "promptFunctions": [
+          "filter-options",
+          "mod-options",
+          "sidechain-options"
+        ]
+      }
+    },
+    {
+      "plugin": "GRA-TR",
+      "editor": {
+        "architecture": "simple-ui-v2",
+        "cppLines": 265,
+        "headerLines": 20,
+        "attachmentMembers": 0,
+        "minWidth": 448,
+        "minHeight": 560,
+        "maxWidthExpression": "448",
+        "maxHeightExpression": "560"
+      },
+      "parameterCounts": {
+        "apvtsTotal": 44,
+        "musicalApvts": 44,
+        "uiLegacy": 0,
+        "retiredUi": 9,
+        "nonApvtsMusicalState": 4
+      },
+      "capabilities": {
+        "sidechain": false,
+        "modHarm": true,
+        "dualFilter": true,
+        "mixSend": true,
+        "chaosFilter": true,
+        "chaosDelay": true,
+        "limiter": true,
+        "midiControl": true,
+        "grain": false,
+        "nonApvtsMusicalState": [
+          "autoDelayMs",
+          "midiDelayMs",
+          "midiPort",
+          "triggerDelayMs"
+        ],
+        "promptFunctions": [
+          "auto-options",
+          "filter-options",
+          "mod-options",
+          "trigger-options"
+        ]
+      }
+    },
+    {
+      "plugin": "STRE-TR",
+      "editor": {
+        "architecture": "simple-ui-v2",
+        "cppLines": 271,
+        "headerLines": 20,
+        "attachmentMembers": 0,
+        "minWidth": 448,
+        "minHeight": 560,
+        "maxWidthExpression": "448",
+        "maxHeightExpression": "560"
+      },
+      "parameterCounts": {
+        "apvtsTotal": 51,
+        "musicalApvts": 51,
+        "uiLegacy": 0,
+        "retiredUi": 9,
+        "nonApvtsMusicalState": 5
+      },
+      "capabilities": {
+        "sidechain": true,
+        "modHarm": false,
+        "dualFilter": true,
+        "mixSend": true,
+        "chaosFilter": true,
+        "chaosDelay": true,
+        "limiter": true,
+        "midiControl": false,
+        "grain": false,
+        "nonApvtsMusicalState": [
+          "fft1Window",
+          "fft2Window",
+          "grainWindow",
+          "stretchWindow",
+          "triggerDelayMs"
+        ],
+        "promptFunctions": [
+          "align",
+          "filter-options",
+          "latency-options",
+          "sidechain-options",
+          "trigger-options"
+        ]
+      }
+    }
+  ]
+}

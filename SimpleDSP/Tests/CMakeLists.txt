@@ -1,0 +1,31 @@
+cmake_minimum_required(VERSION 3.20)
+project(TRSimpleDSPTests LANGUAGES CXX)
+
+add_executable(TRFastLimiterProbe TRFastLimiterProbe.cpp)
+target_compile_features(TRFastLimiterProbe PRIVATE cxx_std_17)
+
+add_executable(TRLookaheadLimiterProbe TRLookaheadLimiterProbe.cpp)
+target_compile_features(TRLookaheadLimiterProbe PRIVATE cxx_std_17)
+
+add_executable(TRLimiterBenchmark TRLimiterBenchmark.cpp)
+target_compile_features(TRLimiterBenchmark PRIVATE cxx_std_17)
+
+add_executable(TRTruePeakLimiterProbe TRTruePeakLimiterProbe.cpp)
+target_compile_features(TRTruePeakLimiterProbe PRIVATE cxx_std_17)
+
+add_executable(TRLimiterBankProbe TRLimiterBankProbe.cpp)
+target_compile_features(TRLimiterBankProbe PRIVATE cxx_std_17)
+
+add_executable(TRPhaseQuadratureProbe TRPhaseQuadratureProbe.cpp)
+target_compile_features(TRPhaseQuadratureProbe PRIVATE cxx_std_17)
+
+add_executable(TRTemporalDSPProbe TRTemporalDSPProbe.cpp)
+target_compile_features(TRTemporalDSPProbe PRIVATE cxx_std_17)
+
+enable_testing()
+add_test(NAME TRFastLimiterProbe COMMAND TRFastLimiterProbe)
+add_test(NAME TRLookaheadLimiterProbe COMMAND TRLookaheadLimiterProbe)
+add_test(NAME TRTruePeakLimiterProbe COMMAND TRTruePeakLimiterProbe)
+add_test(NAME TRLimiterBankProbe COMMAND TRLimiterBankProbe)
+add_test(NAME TRPhaseQuadratureProbe COMMAND TRPhaseQuadratureProbe)
+add_test(NAME TRTemporalDSPProbe COMMAND TRTemporalDSPProbe)

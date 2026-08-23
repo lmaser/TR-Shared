@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "profile": "simple-main",
+  "width": 448,
+  "height": 560,
+  "regions": [
+    {"id":"root","x":0,"y":0,"width":448,"height":560,"visible":true,"enabled":true},
+    {"id":"product-name","x":20,"y":7,"width":210,"height":40,"visible":true,"enabled":true},
+    {"id":"preset-button","x":220,"y":10,"width":120,"height":34,"visible":true,"enabled":true},
+    {"id":"task-tab-main","x":20,"y":68,"width":202,"height":36,"visible":true,"enabled":true},
+    {"id":"task-tab-i-o","x":226,"y":68,"width":202,"height":36,"visible":true,"enabled":true},
+    {"id":"visual-signature","x":20,"y":110,"width":408,"height":72,"visible":true,"enabled":true},
+    {"id":"task-viewport","x":20,"y":330,"width":408,"height":210,"visible":true,"enabled":true}
+  ]
+}

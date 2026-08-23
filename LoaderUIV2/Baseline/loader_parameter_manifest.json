@@ -1,0 +1,3691 @@
+{
+  "schemaVersion": 1,
+  "plugins": [
+    {
+      "plugin": "CAB-TR",
+      "source": {
+        "commit": "a95c27504141e4b8e131859b912647396ae6847e",
+        "dirty": true,
+        "processorHeader": "CAB-TR/Source/PluginProcessor.h",
+        "processorSource": "CAB-TR/Source/PluginProcessor.cpp"
+      },
+      "counts": {
+        "apvtsTotal": 176,
+        "musicalApvts": 176,
+        "uiLegacy": 0,
+        "loaderMusicalPerScope": 51,
+        "globalMusical": 23
+      },
+      "parameters": [
+        {
+          "order": 0,
+          "symbol": "kParamEnableA",
+          "id": "enable_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "core"
+        },
+        {
+          "order": 1,
+          "symbol": "kParamLoaderTypeA",
+          "id": "loader_type_a",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "core"
+        },
+        {
+          "order": 2,
+          "symbol": "kParamHpFreqA",
+          "id": "hp_freq_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 3,
+          "symbol": "kParamLpFreqA",
+          "id": "lp_freq_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 4,
+          "symbol": "kParamHpOnA",
+          "id": "hp_on_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 5,
+          "symbol": "kParamLpOnA",
+          "id": "lp_on_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 6,
+          "symbol": "kParamHpSlopeA",
+          "id": "hp_slope_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 7,
+          "symbol": "kParamLpSlopeA",
+          "id": "lp_slope_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 8,
+          "symbol": "kParamInA",
+          "id": "in_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 9,
+          "symbol": "kParamOutA",
+          "id": "out_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 10,
+          "symbol": "kParamTiltA",
+          "id": "tilt_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 11,
+          "symbol": "kParamStartA",
+          "id": "start_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 12,
+          "symbol": "kParamEndA",
+          "id": "end_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 13,
+          "symbol": "kParamSizeA",
+          "id": "size_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 14,
+          "symbol": "kParamOffsetA",
+          "id": "offset_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 15,
+          "symbol": "kParamPanA",
+          "id": "pan_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 16,
+          "symbol": "kParamFredA",
+          "id": "fred_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 17,
+          "symbol": "kParamPosA",
+          "id": "pos_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 18,
+          "symbol": "kParamVariationA",
+          "id": "variation_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 19,
+          "symbol": "kParamResoA",
+          "id": "reso_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 20,
+          "symbol": "kParamInvA",
+          "id": "inv_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 21,
+          "symbol": "kParamNormA",
+          "id": "norm_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 22,
+          "symbol": "kParamEnvA",
+          "id": "env_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 23,
+          "symbol": "kParamEnvAtkA",
+          "id": "env_atk_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 24,
+          "symbol": "kParamEnvRlsA",
+          "id": "env_rls_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 25,
+          "symbol": "kParamRvsA",
+          "id": "rvs_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 26,
+          "symbol": "kParamExpA",
+          "id": "exp_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 27,
+          "symbol": "kParamExpOrderA",
+          "id": "exp_order_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 28,
+          "symbol": "kParamExpRatioA",
+          "id": "exp_ratio_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 29,
+          "symbol": "kParamExpThreshA",
+          "id": "exp_thresh_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 30,
+          "symbol": "kParamExpKneeA",
+          "id": "exp_knee_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 31,
+          "symbol": "kParamExpAtkA",
+          "id": "exp_atk_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 32,
+          "symbol": "kParamExpRelA",
+          "id": "exp_rel_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 33,
+          "symbol": "kParamExpScHpA",
+          "id": "exp_sc_hp_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 34,
+          "symbol": "kParamExpScLpA",
+          "id": "exp_sc_lp_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 35,
+          "symbol": "kParamExpScHpOnA",
+          "id": "exp_sc_hp_on_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 36,
+          "symbol": "kParamExpScLpOnA",
+          "id": "exp_sc_lp_on_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 37,
+          "symbol": "kParamExpScHpSlopeA",
+          "id": "exp_sc_hp_slope_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 38,
+          "symbol": "kParamExpScLpSlopeA",
+          "id": "exp_sc_lp_slope_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 39,
+          "symbol": "kParamExpScGainA",
+          "id": "exp_sc_gain_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 40,
+          "symbol": "kParamChaosA",
+          "id": "chaos_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 41,
+          "symbol": "kParamChaosFilterA",
+          "id": "chaos_filter_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 42,
+          "symbol": "kParamChaosAmtA",
+          "id": "chaos_amt_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 43,
+          "symbol": "kParamChaosSpdA",
+          "id": "chaos_spd_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 44,
+          "symbol": "kParamChaosAmtFilterA",
+          "id": "chaos_amt_filter_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 45,
+          "symbol": "kParamChaosSpdFilterA",
+          "id": "chaos_spd_filter_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 46,
+          "symbol": "kParamModeInA",
+          "id": "mode_in_a",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 47,
+          "symbol": "kParamModeOutA",
+          "id": "mode_out_a",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 48,
+          "symbol": "kParamSumBusA",
+          "id": "sum_bus_a",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 49,
+          "symbol": "kParamFilterPosA",
+          "id": "filter_pos_a",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 50,
+          "symbol": "kParamMixA",
+          "id": "mix_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "core"
+        },
+        {
+          "order": 51,
+          "symbol": "kParamEnableB",
+          "id": "enable_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "core"
+        },
+        {
+          "order": 52,
+          "symbol": "kParamLoaderTypeB",
+          "id": "loader_type_b",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "core"
+        },
+        {
+          "order": 53,
+          "symbol": "kParamHpFreqB",
+          "id": "hp_freq_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 54,
+          "symbol": "kParamLpFreqB",
+          "id": "lp_freq_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 55,
+          "symbol": "kParamHpOnB",
+          "id": "hp_on_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 56,
+          "symbol": "kParamLpOnB",
+          "id": "lp_on_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 57,
+          "symbol": "kParamHpSlopeB",
+          "id": "hp_slope_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 58,
+          "symbol": "kParamLpSlopeB",
+          "id": "lp_slope_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 59,
+          "symbol": "kParamInB",
+          "id": "in_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 60,
+          "symbol": "kParamOutB",
+          "id": "out_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 61,
+          "symbol": "kParamTiltB",
+          "id": "tilt_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 62,
+          "symbol": "kParamStartB",
+          "id": "start_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 63,
+          "symbol": "kParamEndB",
+          "id": "end_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 64,
+          "symbol": "kParamSizeB",
+          "id": "size_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 65,
+          "symbol": "kParamOffsetB",
+          "id": "offset_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 66,
+          "symbol": "kParamPanB",
+          "id": "pan_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 67,
+          "symbol": "kParamFredB",
+          "id": "fred_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 68,
+          "symbol": "kParamPosB",
+          "id": "pos_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 69,
+          "symbol": "kParamVariationB",
+          "id": "variation_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 70,
+          "symbol": "kParamResoB",
+          "id": "reso_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 71,
+          "symbol": "kParamInvB",
+          "id": "inv_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 72,
+          "symbol": "kParamNormB",
+          "id": "norm_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 73,
+          "symbol": "kParamEnvB",
+          "id": "env_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 74,
+          "symbol": "kParamEnvAtkB",
+          "id": "env_atk_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 75,
+          "symbol": "kParamEnvRlsB",
+          "id": "env_rls_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 76,
+          "symbol": "kParamRvsB",
+          "id": "rvs_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 77,
+          "symbol": "kParamExpB",
+          "id": "exp_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 78,
+          "symbol": "kParamExpOrderB",
+          "id": "exp_order_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 79,
+          "symbol": "kParamExpRatioB",
+          "id": "exp_ratio_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 80,
+          "symbol": "kParamExpThreshB",
+          "id": "exp_thresh_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 81,
+          "symbol": "kParamExpKneeB",
+          "id": "exp_knee_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 82,
+          "symbol": "kParamExpAtkB",
+          "id": "exp_atk_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 83,
+          "symbol": "kParamExpRelB",
+          "id": "exp_rel_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 84,
+          "symbol": "kParamExpScHpB",
+          "id": "exp_sc_hp_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 85,
+          "symbol": "kParamExpScLpB",
+          "id": "exp_sc_lp_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 86,
+          "symbol": "kParamExpScHpOnB",
+          "id": "exp_sc_hp_on_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 87,
+          "symbol": "kParamExpScLpOnB",
+          "id": "exp_sc_lp_on_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 88,
+          "symbol": "kParamExpScHpSlopeB",
+          "id": "exp_sc_hp_slope_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 89,
+          "symbol": "kParamExpScLpSlopeB",
+          "id": "exp_sc_lp_slope_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 90,
+          "symbol": "kParamExpScGainB",
+          "id": "exp_sc_gain_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 91,
+          "symbol": "kParamChaosB",
+          "id": "chaos_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 92,
+          "symbol": "kParamChaosFilterB",
+          "id": "chaos_filter_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 93,
+          "symbol": "kParamChaosAmtB",
+          "id": "chaos_amt_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 94,
+          "symbol": "kParamChaosSpdB",
+          "id": "chaos_spd_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 95,
+          "symbol": "kParamChaosAmtFilterB",
+          "id": "chaos_amt_filter_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 96,
+          "symbol": "kParamChaosSpdFilterB",
+          "id": "chaos_spd_filter_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 97,
+          "symbol": "kParamModeInB",
+          "id": "mode_in_b",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 98,
+          "symbol": "kParamModeOutB",
+          "id": "mode_out_b",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 99,
+          "symbol": "kParamSumBusB",
+          "id": "sum_bus_b",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 100,
+          "symbol": "kParamFilterPosB",
+          "id": "filter_pos_b",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 101,
+          "symbol": "kParamMixB",
+          "id": "mix_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "core"
+        },
+        {
+          "order": 102,
+          "symbol": "kParamEnableC",
+          "id": "enable_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "core"
+        },
+        {
+          "order": 103,
+          "symbol": "kParamLoaderTypeC",
+          "id": "loader_type_c",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "core"
+        },
+        {
+          "order": 104,
+          "symbol": "kParamHpFreqC",
+          "id": "hp_freq_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 105,
+          "symbol": "kParamLpFreqC",
+          "id": "lp_freq_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 106,
+          "symbol": "kParamHpOnC",
+          "id": "hp_on_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 107,
+          "symbol": "kParamLpOnC",
+          "id": "lp_on_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 108,
+          "symbol": "kParamHpSlopeC",
+          "id": "hp_slope_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 109,
+          "symbol": "kParamLpSlopeC",
+          "id": "lp_slope_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 110,
+          "symbol": "kParamInC",
+          "id": "in_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 111,
+          "symbol": "kParamOutC",
+          "id": "out_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 112,
+          "symbol": "kParamTiltC",
+          "id": "tilt_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 113,
+          "symbol": "kParamStartC",
+          "id": "start_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 114,
+          "symbol": "kParamEndC",
+          "id": "end_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 115,
+          "symbol": "kParamSizeC",
+          "id": "size_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 116,
+          "symbol": "kParamOffsetC",
+          "id": "offset_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 117,
+          "symbol": "kParamPanC",
+          "id": "pan_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 118,
+          "symbol": "kParamFredC",
+          "id": "fred_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 119,
+          "symbol": "kParamPosC",
+          "id": "pos_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 120,
+          "symbol": "kParamVariationC",
+          "id": "variation_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 121,
+          "symbol": "kParamResoC",
+          "id": "reso_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 122,
+          "symbol": "kParamInvC",
+          "id": "inv_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 123,
+          "symbol": "kParamNormC",
+          "id": "norm_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 124,
+          "symbol": "kParamEnvC",
+          "id": "env_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 125,
+          "symbol": "kParamEnvAtkC",
+          "id": "env_atk_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 126,
+          "symbol": "kParamEnvRlsC",
+          "id": "env_rls_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 127,
+          "symbol": "kParamRvsC",
+          "id": "rvs_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 128,
+          "symbol": "kParamExpC",
+          "id": "exp_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 129,
+          "symbol": "kParamExpOrderC",
+          "id": "exp_order_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 130,
+          "symbol": "kParamExpRatioC",
+          "id": "exp_ratio_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 131,
+          "symbol": "kParamExpThreshC",
+          "id": "exp_thresh_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 132,
+          "symbol": "kParamExpKneeC",
+          "id": "exp_knee_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 133,
+          "symbol": "kParamExpAtkC",
+          "id": "exp_atk_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 134,
+          "symbol": "kParamExpRelC",
+          "id": "exp_rel_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 135,
+          "symbol": "kParamExpScHpC",
+          "id": "exp_sc_hp_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 136,
+          "symbol": "kParamExpScLpC",
+          "id": "exp_sc_lp_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 137,
+          "symbol": "kParamExpScHpOnC",
+          "id": "exp_sc_hp_on_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 138,
+          "symbol": "kParamExpScLpOnC",
+          "id": "exp_sc_lp_on_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 139,
+          "symbol": "kParamExpScHpSlopeC",
+          "id": "exp_sc_hp_slope_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 140,
+          "symbol": "kParamExpScLpSlopeC",
+          "id": "exp_sc_lp_slope_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 141,
+          "symbol": "kParamExpScGainC",
+          "id": "exp_sc_gain_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 142,
+          "symbol": "kParamChaosC",
+          "id": "chaos_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 143,
+          "symbol": "kParamChaosFilterC",
+          "id": "chaos_filter_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 144,
+          "symbol": "kParamChaosAmtC",
+          "id": "chaos_amt_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 145,
+          "symbol": "kParamChaosSpdC",
+          "id": "chaos_spd_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 146,
+          "symbol": "kParamChaosAmtFilterC",
+          "id": "chaos_amt_filter_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 147,
+          "symbol": "kParamChaosSpdFilterC",
+          "id": "chaos_spd_filter_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 148,
+          "symbol": "kParamModeInC",
+          "id": "mode_in_c",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 149,
+          "symbol": "kParamModeOutC",
+          "id": "mode_out_c",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 150,
+          "symbol": "kParamSumBusC",
+          "id": "sum_bus_c",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 151,
+          "symbol": "kParamFilterPosC",
+          "id": "filter_pos_c",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 152,
+          "symbol": "kParamMixC",
+          "id": "mix_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "core"
+        },
+        {
+          "order": 153,
+          "symbol": "kParamInput",
+          "id": "input",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 154,
+          "symbol": "kParamOutput",
+          "id": "output",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 155,
+          "symbol": "kParamRoute",
+          "id": "route",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 156,
+          "symbol": "kParamAlign",
+          "id": "align",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "control"
+        },
+        {
+          "order": 157,
+          "symbol": "kParamMix",
+          "id": "mix",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 158,
+          "symbol": "kParamMixMode",
+          "id": "mix_mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 159,
+          "symbol": "kParamDryLevel",
+          "id": "dry_level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 160,
+          "symbol": "kParamWetLevel",
+          "id": "wet_level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 161,
+          "symbol": "kParamMatch",
+          "id": "match",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "shape"
+        },
+        {
+          "order": 162,
+          "symbol": "kParamTrim",
+          "id": "trim",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "shape"
+        },
+        {
+          "order": 163,
+          "symbol": "kParamLimThreshold",
+          "id": "lim_threshold",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 164,
+          "symbol": "kParamLimMode",
+          "id": "lim_mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 165,
+          "symbol": "kParamLimQuality",
+          "id": "lim_quality",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 166,
+          "symbol": "kParamInvPol",
+          "id": "inv_pol",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 167,
+          "symbol": "kParamInvStr",
+          "id": "inv_str",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 168,
+          "symbol": "mod_macro_1",
+          "id": "mod_macro_1",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 169,
+          "symbol": "mod_macro_2",
+          "id": "mod_macro_2",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 170,
+          "symbol": "mod_macro_3",
+          "id": "mod_macro_3",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 171,
+          "symbol": "mod_macro_4",
+          "id": "mod_macro_4",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 172,
+          "symbol": "mod_macro_5",
+          "id": "mod_macro_5",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 173,
+          "symbol": "mod_macro_6",
+          "id": "mod_macro_6",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 174,
+          "symbol": "mod_macro_7",
+          "id": "mod_macro_7",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 175,
+          "symbol": "mod_macro_8",
+          "id": "mod_macro_8",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        }
+      ],
+      "declaredStableIdsOutsideApvts": [
+        {
+          "symbol": "kParamFilePathA",
+          "id": "file_path_a"
+        },
+        {
+          "symbol": "kParamFilePathB",
+          "id": "file_path_b"
+        },
+        {
+          "symbol": "kParamFilePathC",
+          "id": "file_path_c"
+        }
+      ],
+      "state": {
+        "musical": [
+          "irPathA",
+          "irPathB",
+          "irPathC",
+          "variationInstanceSeed",
+          "uiDryAlignMode"
+        ],
+        "uiInstance": [],
+        "migrationOnly": [],
+        "declaredUiStateKeys": [
+          "uiDryAlignMode"
+        ]
+      },
+      "symmetry": {
+        "valid": true,
+        "baseIds": [
+          "chaos",
+          "chaos_amt",
+          "chaos_amt_filter",
+          "chaos_filter",
+          "chaos_spd",
+          "chaos_spd_filter",
+          "enable",
+          "end",
+          "env",
+          "env_atk",
+          "env_rls",
+          "exp",
+          "exp_atk",
+          "exp_knee",
+          "exp_order",
+          "exp_ratio",
+          "exp_rel",
+          "exp_sc_gain",
+          "exp_sc_hp",
+          "exp_sc_hp_on",
+          "exp_sc_hp_slope",
+          "exp_sc_lp",
+          "exp_sc_lp_on",
+          "exp_sc_lp_slope",
+          "exp_thresh",
+          "filter_pos",
+          "fred",
+          "hp_freq",
+          "hp_on",
+          "hp_slope",
+          "in",
+          "inv",
+          "loader_type",
+          "lp_freq",
+          "lp_on",
+          "lp_slope",
+          "mix",
+          "mode_in",
+          "mode_out",
+          "norm",
+          "offset",
+          "out",
+          "pan",
+          "pos",
+          "reso",
+          "rvs",
+          "size",
+          "start",
+          "sum_bus",
+          "tilt",
+          "variation"
+        ]
+      }
+    },
+    {
+      "plugin": "SAT-TR",
+      "source": {
+        "commit": "aa44251ed60337e6993fdd2064e55739fba15d40",
+        "dirty": true,
+        "processorHeader": "SAT-TR/Source/PluginProcessor.h",
+        "processorSource": "SAT-TR/Source/PluginProcessor.cpp"
+      },
+      "counts": {
+        "apvtsTotal": 210,
+        "musicalApvts": 210,
+        "uiLegacy": 0,
+        "loaderMusicalPerScope": 62,
+        "globalMusical": 24
+      },
+      "parameters": [
+        {
+          "order": 0,
+          "symbol": "kParamEnableA",
+          "id": "enable_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "core"
+        },
+        {
+          "order": 1,
+          "symbol": "kParamHpFreqA",
+          "id": "hp_freq_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 2,
+          "symbol": "kParamLpFreqA",
+          "id": "lp_freq_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 3,
+          "symbol": "kParamHpOnA",
+          "id": "hp_on_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 4,
+          "symbol": "kParamLpOnA",
+          "id": "lp_on_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 5,
+          "symbol": "kParamHpSlopeA",
+          "id": "hp_slope_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 6,
+          "symbol": "kParamLpSlopeA",
+          "id": "lp_slope_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 7,
+          "symbol": "kParamInA",
+          "id": "in_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 8,
+          "symbol": "kParamOutA",
+          "id": "out_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 9,
+          "symbol": "kParamTiltA",
+          "id": "tilt_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 10,
+          "symbol": "kParamDetailA",
+          "id": "detail_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 11,
+          "symbol": "kParamSeriesA",
+          "id": "series_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 12,
+          "symbol": "kParamInstabilityA",
+          "id": "instability_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 13,
+          "symbol": "kParamPanA",
+          "id": "pan_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 14,
+          "symbol": "kParamFredA",
+          "id": "fred_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 15,
+          "symbol": "kParamPosA",
+          "id": "pos_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 16,
+          "symbol": "kParamInvA",
+          "id": "inv_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 17,
+          "symbol": "kParamOffsetA",
+          "id": "offset_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 18,
+          "symbol": "kParamSidechainA",
+          "id": "sidechain_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 19,
+          "symbol": "kParamSidechainGainA",
+          "id": "sidechain_gain_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 20,
+          "symbol": "kParamSidechainSmoothA",
+          "id": "sidechain_smooth_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 21,
+          "symbol": "kParamSidechainHpA",
+          "id": "sidechain_hp_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 22,
+          "symbol": "kParamSidechainLpA",
+          "id": "sidechain_lp_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 23,
+          "symbol": "kParamSidechainHpOnA",
+          "id": "sidechain_hp_on_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 24,
+          "symbol": "kParamSidechainLpOnA",
+          "id": "sidechain_lp_on_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 25,
+          "symbol": "kParamSidechainHpSlopeA",
+          "id": "sidechain_hp_slope_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 26,
+          "symbol": "kParamSidechainLpSlopeA",
+          "id": "sidechain_lp_slope_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 27,
+          "symbol": "kParamChaosA",
+          "id": "chaos_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 28,
+          "symbol": "kParamChaosFilterA",
+          "id": "chaos_filter_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 29,
+          "symbol": "kParamChaosAmtA",
+          "id": "chaos_amt_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 30,
+          "symbol": "kParamChaosSpdA",
+          "id": "chaos_spd_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 31,
+          "symbol": "kParamChaosAmtFilterA",
+          "id": "chaos_amt_filter_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 32,
+          "symbol": "kParamChaosSpdFilterA",
+          "id": "chaos_spd_filter_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 33,
+          "symbol": "kParamModeInA",
+          "id": "mode_in_a",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 34,
+          "symbol": "kParamModeOutA",
+          "id": "mode_out_a",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 35,
+          "symbol": "kParamSumBusA",
+          "id": "sum_bus_a",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 36,
+          "symbol": "kParamFilterPosA",
+          "id": "filter_pos_a",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "io"
+        },
+        {
+          "order": 37,
+          "symbol": "kParamMixA",
+          "id": "mix_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "core"
+        },
+        {
+          "order": 38,
+          "symbol": "kParamSatTypeA",
+          "id": "sat_type_a",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "core"
+        },
+        {
+          "order": 39,
+          "symbol": "kParamSatDriveA",
+          "id": "sat_drive_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "core"
+        },
+        {
+          "order": 40,
+          "symbol": "kParamNamSlimA",
+          "id": "nam_slim_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "core"
+        },
+        {
+          "order": 41,
+          "symbol": "kParamSatCharA",
+          "id": "sat_girth_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "core"
+        },
+        {
+          "order": 42,
+          "symbol": "kParamSatTypeCtrlA",
+          "id": "sat_mod_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 43,
+          "symbol": "kParamSatBiasA",
+          "id": "sat_bias_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 44,
+          "symbol": "kParamSatSagA",
+          "id": "sat_sag_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "core"
+        },
+        {
+          "order": 45,
+          "symbol": "kParamSatRawA",
+          "id": "sat_raw_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "shape"
+        },
+        {
+          "order": 46,
+          "symbol": "kParamExpA",
+          "id": "exp_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 47,
+          "symbol": "kParamExpOrderA",
+          "id": "exp_order_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 48,
+          "symbol": "kParamExpRatioA",
+          "id": "exp_ratio_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 49,
+          "symbol": "kParamExpThreshA",
+          "id": "exp_thresh_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 50,
+          "symbol": "kParamExpKneeA",
+          "id": "exp_knee_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 51,
+          "symbol": "kParamExpAtkA",
+          "id": "exp_atk_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 52,
+          "symbol": "kParamExpRelA",
+          "id": "exp_rel_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 53,
+          "symbol": "kParamExpScHpA",
+          "id": "exp_sc_hp_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 54,
+          "symbol": "kParamExpScLpA",
+          "id": "exp_sc_lp_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 55,
+          "symbol": "kParamExpScHpOnA",
+          "id": "exp_sc_hp_on_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 56,
+          "symbol": "kParamExpScLpOnA",
+          "id": "exp_sc_lp_on_a",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 57,
+          "symbol": "kParamExpScHpSlopeA",
+          "id": "exp_sc_hp_slope_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 58,
+          "symbol": "kParamExpScLpSlopeA",
+          "id": "exp_sc_lp_slope_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 59,
+          "symbol": "kParamExpScGainA",
+          "id": "exp_sc_gain_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "control"
+        },
+        {
+          "order": 60,
+          "symbol": "kParamEnableB",
+          "id": "enable_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "core"
+        },
+        {
+          "order": 61,
+          "symbol": "kParamHpFreqB",
+          "id": "hp_freq_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 62,
+          "symbol": "kParamLpFreqB",
+          "id": "lp_freq_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 63,
+          "symbol": "kParamHpOnB",
+          "id": "hp_on_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 64,
+          "symbol": "kParamLpOnB",
+          "id": "lp_on_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 65,
+          "symbol": "kParamHpSlopeB",
+          "id": "hp_slope_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 66,
+          "symbol": "kParamLpSlopeB",
+          "id": "lp_slope_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 67,
+          "symbol": "kParamInB",
+          "id": "in_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 68,
+          "symbol": "kParamOutB",
+          "id": "out_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 69,
+          "symbol": "kParamTiltB",
+          "id": "tilt_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 70,
+          "symbol": "kParamDetailB",
+          "id": "detail_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 71,
+          "symbol": "kParamSeriesB",
+          "id": "series_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 72,
+          "symbol": "kParamInstabilityB",
+          "id": "instability_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 73,
+          "symbol": "kParamPanB",
+          "id": "pan_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 74,
+          "symbol": "kParamFredB",
+          "id": "fred_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 75,
+          "symbol": "kParamPosB",
+          "id": "pos_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 76,
+          "symbol": "kParamInvB",
+          "id": "inv_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 77,
+          "symbol": "kParamOffsetB",
+          "id": "offset_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 78,
+          "symbol": "kParamSidechainB",
+          "id": "sidechain_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 79,
+          "symbol": "kParamSidechainGainB",
+          "id": "sidechain_gain_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 80,
+          "symbol": "kParamSidechainSmoothB",
+          "id": "sidechain_smooth_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 81,
+          "symbol": "kParamSidechainHpB",
+          "id": "sidechain_hp_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 82,
+          "symbol": "kParamSidechainLpB",
+          "id": "sidechain_lp_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 83,
+          "symbol": "kParamSidechainHpOnB",
+          "id": "sidechain_hp_on_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 84,
+          "symbol": "kParamSidechainLpOnB",
+          "id": "sidechain_lp_on_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 85,
+          "symbol": "kParamSidechainHpSlopeB",
+          "id": "sidechain_hp_slope_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 86,
+          "symbol": "kParamSidechainLpSlopeB",
+          "id": "sidechain_lp_slope_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 87,
+          "symbol": "kParamChaosB",
+          "id": "chaos_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 88,
+          "symbol": "kParamChaosFilterB",
+          "id": "chaos_filter_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 89,
+          "symbol": "kParamChaosAmtB",
+          "id": "chaos_amt_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 90,
+          "symbol": "kParamChaosSpdB",
+          "id": "chaos_spd_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 91,
+          "symbol": "kParamChaosAmtFilterB",
+          "id": "chaos_amt_filter_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 92,
+          "symbol": "kParamChaosSpdFilterB",
+          "id": "chaos_spd_filter_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 93,
+          "symbol": "kParamModeInB",
+          "id": "mode_in_b",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 94,
+          "symbol": "kParamModeOutB",
+          "id": "mode_out_b",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 95,
+          "symbol": "kParamSumBusB",
+          "id": "sum_bus_b",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 96,
+          "symbol": "kParamFilterPosB",
+          "id": "filter_pos_b",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "io"
+        },
+        {
+          "order": 97,
+          "symbol": "kParamMixB",
+          "id": "mix_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "core"
+        },
+        {
+          "order": 98,
+          "symbol": "kParamSatTypeB",
+          "id": "sat_type_b",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "core"
+        },
+        {
+          "order": 99,
+          "symbol": "kParamSatDriveB",
+          "id": "sat_drive_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "core"
+        },
+        {
+          "order": 100,
+          "symbol": "kParamNamSlimB",
+          "id": "nam_slim_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "core"
+        },
+        {
+          "order": 101,
+          "symbol": "kParamSatCharB",
+          "id": "sat_girth_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "core"
+        },
+        {
+          "order": 102,
+          "symbol": "kParamSatTypeCtrlB",
+          "id": "sat_mod_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 103,
+          "symbol": "kParamSatBiasB",
+          "id": "sat_bias_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 104,
+          "symbol": "kParamSatSagB",
+          "id": "sat_sag_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "core"
+        },
+        {
+          "order": 105,
+          "symbol": "kParamSatRawB",
+          "id": "sat_raw_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "shape"
+        },
+        {
+          "order": 106,
+          "symbol": "kParamExpB",
+          "id": "exp_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 107,
+          "symbol": "kParamExpOrderB",
+          "id": "exp_order_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 108,
+          "symbol": "kParamExpRatioB",
+          "id": "exp_ratio_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 109,
+          "symbol": "kParamExpThreshB",
+          "id": "exp_thresh_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 110,
+          "symbol": "kParamExpKneeB",
+          "id": "exp_knee_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 111,
+          "symbol": "kParamExpAtkB",
+          "id": "exp_atk_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 112,
+          "symbol": "kParamExpRelB",
+          "id": "exp_rel_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 113,
+          "symbol": "kParamExpScHpB",
+          "id": "exp_sc_hp_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 114,
+          "symbol": "kParamExpScLpB",
+          "id": "exp_sc_lp_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 115,
+          "symbol": "kParamExpScHpOnB",
+          "id": "exp_sc_hp_on_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 116,
+          "symbol": "kParamExpScLpOnB",
+          "id": "exp_sc_lp_on_b",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 117,
+          "symbol": "kParamExpScHpSlopeB",
+          "id": "exp_sc_hp_slope_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 118,
+          "symbol": "kParamExpScLpSlopeB",
+          "id": "exp_sc_lp_slope_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 119,
+          "symbol": "kParamExpScGainB",
+          "id": "exp_sc_gain_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "control"
+        },
+        {
+          "order": 120,
+          "symbol": "kParamEnableC",
+          "id": "enable_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "core"
+        },
+        {
+          "order": 121,
+          "symbol": "kParamHpFreqC",
+          "id": "hp_freq_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 122,
+          "symbol": "kParamLpFreqC",
+          "id": "lp_freq_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 123,
+          "symbol": "kParamHpOnC",
+          "id": "hp_on_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 124,
+          "symbol": "kParamLpOnC",
+          "id": "lp_on_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 125,
+          "symbol": "kParamHpSlopeC",
+          "id": "hp_slope_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 126,
+          "symbol": "kParamLpSlopeC",
+          "id": "lp_slope_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 127,
+          "symbol": "kParamInC",
+          "id": "in_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 128,
+          "symbol": "kParamOutC",
+          "id": "out_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 129,
+          "symbol": "kParamTiltC",
+          "id": "tilt_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 130,
+          "symbol": "kParamDetailC",
+          "id": "detail_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 131,
+          "symbol": "kParamSeriesC",
+          "id": "series_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 132,
+          "symbol": "kParamInstabilityC",
+          "id": "instability_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 133,
+          "symbol": "kParamPanC",
+          "id": "pan_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 134,
+          "symbol": "kParamFredC",
+          "id": "fred_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 135,
+          "symbol": "kParamPosC",
+          "id": "pos_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 136,
+          "symbol": "kParamInvC",
+          "id": "inv_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 137,
+          "symbol": "kParamOffsetC",
+          "id": "offset_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 138,
+          "symbol": "kParamSidechainC",
+          "id": "sidechain_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 139,
+          "symbol": "kParamSidechainGainC",
+          "id": "sidechain_gain_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 140,
+          "symbol": "kParamSidechainSmoothC",
+          "id": "sidechain_smooth_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 141,
+          "symbol": "kParamSidechainHpC",
+          "id": "sidechain_hp_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 142,
+          "symbol": "kParamSidechainLpC",
+          "id": "sidechain_lp_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 143,
+          "symbol": "kParamSidechainHpOnC",
+          "id": "sidechain_hp_on_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 144,
+          "symbol": "kParamSidechainLpOnC",
+          "id": "sidechain_lp_on_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 145,
+          "symbol": "kParamSidechainHpSlopeC",
+          "id": "sidechain_hp_slope_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 146,
+          "symbol": "kParamSidechainLpSlopeC",
+          "id": "sidechain_lp_slope_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 147,
+          "symbol": "kParamChaosC",
+          "id": "chaos_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 148,
+          "symbol": "kParamChaosFilterC",
+          "id": "chaos_filter_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 149,
+          "symbol": "kParamChaosAmtC",
+          "id": "chaos_amt_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 150,
+          "symbol": "kParamChaosSpdC",
+          "id": "chaos_spd_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 151,
+          "symbol": "kParamChaosAmtFilterC",
+          "id": "chaos_amt_filter_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 152,
+          "symbol": "kParamChaosSpdFilterC",
+          "id": "chaos_spd_filter_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 153,
+          "symbol": "kParamModeInC",
+          "id": "mode_in_c",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 154,
+          "symbol": "kParamModeOutC",
+          "id": "mode_out_c",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 155,
+          "symbol": "kParamSumBusC",
+          "id": "sum_bus_c",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 156,
+          "symbol": "kParamFilterPosC",
+          "id": "filter_pos_c",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "io"
+        },
+        {
+          "order": 157,
+          "symbol": "kParamMixC",
+          "id": "mix_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "core"
+        },
+        {
+          "order": 158,
+          "symbol": "kParamSatTypeC",
+          "id": "sat_type_c",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "core"
+        },
+        {
+          "order": 159,
+          "symbol": "kParamSatDriveC",
+          "id": "sat_drive_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "core"
+        },
+        {
+          "order": 160,
+          "symbol": "kParamNamSlimC",
+          "id": "nam_slim_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "core"
+        },
+        {
+          "order": 161,
+          "symbol": "kParamSatCharC",
+          "id": "sat_girth_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "core"
+        },
+        {
+          "order": 162,
+          "symbol": "kParamSatTypeCtrlC",
+          "id": "sat_mod_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 163,
+          "symbol": "kParamSatBiasC",
+          "id": "sat_bias_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 164,
+          "symbol": "kParamSatSagC",
+          "id": "sat_sag_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "core"
+        },
+        {
+          "order": 165,
+          "symbol": "kParamSatRawC",
+          "id": "sat_raw_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "shape"
+        },
+        {
+          "order": 166,
+          "symbol": "kParamExpC",
+          "id": "exp_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 167,
+          "symbol": "kParamExpOrderC",
+          "id": "exp_order_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 168,
+          "symbol": "kParamExpRatioC",
+          "id": "exp_ratio_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 169,
+          "symbol": "kParamExpThreshC",
+          "id": "exp_thresh_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 170,
+          "symbol": "kParamExpKneeC",
+          "id": "exp_knee_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 171,
+          "symbol": "kParamExpAtkC",
+          "id": "exp_atk_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 172,
+          "symbol": "kParamExpRelC",
+          "id": "exp_rel_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 173,
+          "symbol": "kParamExpScHpC",
+          "id": "exp_sc_hp_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 174,
+          "symbol": "kParamExpScLpC",
+          "id": "exp_sc_lp_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 175,
+          "symbol": "kParamExpScHpOnC",
+          "id": "exp_sc_hp_on_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 176,
+          "symbol": "kParamExpScLpOnC",
+          "id": "exp_sc_lp_on_c",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 177,
+          "symbol": "kParamExpScHpSlopeC",
+          "id": "exp_sc_hp_slope_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 178,
+          "symbol": "kParamExpScLpSlopeC",
+          "id": "exp_sc_lp_slope_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 179,
+          "symbol": "kParamExpScGainC",
+          "id": "exp_sc_gain_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "control"
+        },
+        {
+          "order": 180,
+          "symbol": "kParamInput",
+          "id": "input",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 181,
+          "symbol": "kParamOutput",
+          "id": "output",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 182,
+          "symbol": "kParamRoute",
+          "id": "route",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 183,
+          "symbol": "kParamMix",
+          "id": "mix",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 184,
+          "symbol": "kParamMixMode",
+          "id": "mix_mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 185,
+          "symbol": "kParamDryLevel",
+          "id": "dry_level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 186,
+          "symbol": "kParamWetLevel",
+          "id": "wet_level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 187,
+          "symbol": "kParamMatch",
+          "id": "match",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "shape"
+        },
+        {
+          "order": 188,
+          "symbol": "kParamTrim",
+          "id": "trim",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "shape"
+        },
+        {
+          "order": 189,
+          "symbol": "kParamLimThreshold",
+          "id": "lim_threshold",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 190,
+          "symbol": "kParamLimMode",
+          "id": "lim_mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 191,
+          "symbol": "kParamLimQuality",
+          "id": "lim_quality",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 192,
+          "symbol": "kParamInvPol",
+          "id": "inv_pol",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 193,
+          "symbol": "kParamInvStr",
+          "id": "inv_str",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "io"
+        },
+        {
+          "order": 194,
+          "symbol": "kParamOversample",
+          "id": "oversample",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 195,
+          "symbol": "kParamAlign",
+          "id": "align",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "control"
+        },
+        {
+          "order": 196,
+          "symbol": "mod_macro_1",
+          "id": "mod_macro_1",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 197,
+          "symbol": "mod_macro_2",
+          "id": "mod_macro_2",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 198,
+          "symbol": "mod_macro_3",
+          "id": "mod_macro_3",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 199,
+          "symbol": "mod_macro_4",
+          "id": "mod_macro_4",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 200,
+          "symbol": "mod_macro_5",
+          "id": "mod_macro_5",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 201,
+          "symbol": "mod_macro_6",
+          "id": "mod_macro_6",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 202,
+          "symbol": "mod_macro_7",
+          "id": "mod_macro_7",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 203,
+          "symbol": "mod_macro_8",
+          "id": "mod_macro_8",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "GLOBAL",
+          "groupHint": "core"
+        },
+        {
+          "order": 204,
+          "symbol": "kParamWaveShapeMorphA",
+          "id": "waveshape_morph_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "core"
+        },
+        {
+          "order": 205,
+          "symbol": "kParamWaveShapeBiasA",
+          "id": "waveshape_bias_a",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "A",
+          "groupHint": "core"
+        },
+        {
+          "order": 206,
+          "symbol": "kParamWaveShapeMorphB",
+          "id": "waveshape_morph_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "core"
+        },
+        {
+          "order": 207,
+          "symbol": "kParamWaveShapeBiasB",
+          "id": "waveshape_bias_b",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "B",
+          "groupHint": "core"
+        },
+        {
+          "order": 208,
+          "symbol": "kParamWaveShapeMorphC",
+          "id": "waveshape_morph_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "core"
+        },
+        {
+          "order": 209,
+          "symbol": "kParamWaveShapeBiasC",
+          "id": "waveshape_bias_c",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "scope": "C",
+          "groupHint": "core"
+        }
+      ],
+      "declaredStableIdsOutsideApvts": [],
+      "state": {
+        "musical": [
+          "namPathA",
+          "namPathB",
+          "namPathC",
+          "uiDryAlignMode",
+          "uiDryAlignAnchorA",
+          "uiDryAlignAnchorB",
+          "uiDryAlignAnchorC",
+          "uiSafeClipMode"
+        ],
+        "uiInstance": [],
+        "migrationOnly": [
+          "uiTruePeakMode"
+        ],
+        "declaredUiStateKeys": [
+          "uiDryAlignAnchorA",
+          "uiDryAlignAnchorB",
+          "uiDryAlignAnchorC",
+          "uiDryAlignMode",
+          "uiSafeClipMode",
+          "uiTruePeakMode"
+        ]
+      },
+      "symmetry": {
+        "valid": true,
+        "baseIds": [
+          "chaos",
+          "chaos_amt",
+          "chaos_amt_filter",
+          "chaos_filter",
+          "chaos_spd",
+          "chaos_spd_filter",
+          "detail",
+          "enable",
+          "exp",
+          "exp_atk",
+          "exp_knee",
+          "exp_order",
+          "exp_ratio",
+          "exp_rel",
+          "exp_sc_gain",
+          "exp_sc_hp",
+          "exp_sc_hp_on",
+          "exp_sc_hp_slope",
+          "exp_sc_lp",
+          "exp_sc_lp_on",
+          "exp_sc_lp_slope",
+          "exp_thresh",
+          "filter_pos",
+          "fred",
+          "hp_freq",
+          "hp_on",
+          "hp_slope",
+          "in",
+          "instability",
+          "inv",
+          "lp_freq",
+          "lp_on",
+          "lp_slope",
+          "mix",
+          "mode_in",
+          "mode_out",
+          "nam_slim",
+          "offset",
+          "out",
+          "pan",
+          "pos",
+          "sat_bias",
+          "sat_drive",
+          "sat_girth",
+          "sat_mod",
+          "sat_raw",
+          "sat_sag",
+          "sat_type",
+          "series",
+          "sidechain",
+          "sidechain_gain",
+          "sidechain_hp",
+          "sidechain_hp_on",
+          "sidechain_hp_slope",
+          "sidechain_lp",
+          "sidechain_lp_on",
+          "sidechain_lp_slope",
+          "sidechain_smooth",
+          "sum_bus",
+          "tilt",
+          "waveshape_bias",
+          "waveshape_morph"
+        ]
+      }
+    }
+  ]
+}

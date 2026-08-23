@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "profile": "detail",
+  "width": 448,
+  "height": 560,
+  "regions": [
+    {"id":"root","x":0,"y":0,"width":448,"height":560},
+    {"id":"detail-panel-frame","x":24,"y":24,"width":400,"height":512},
+    {"id":"detail-close","x":374,"y":40,"width":30,"height":30},
+    {"id":"detail-viewport","x":44,"y":84,"width":360,"height":400},
+    {"id":"detail-done","x":314,"y":494,"width":90,"height":32},
+    {"id":"prompt-label","x":36,"y":92,"width":380,"height":20}
+  ],
+  "rules": [
+    {"kind":"contained-in","ids":["prompt-label","detail-viewport"]}
+  ]
+}

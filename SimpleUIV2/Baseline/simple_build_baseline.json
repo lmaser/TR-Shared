@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-07-22",
+  "configuration": "Release",
+  "platform": "x64",
+  "deployPerformed": false,
+  "plugins": [
+    {
+      "plugin": "ECHO-TR",
+      "artifactBytes": 5618176,
+      "verified": true
+    },
+    {
+      "plugin": "FREQ-TR",
+      "artifactBytes": 5592064,
+      "verified": true
+    },
+    {
+      "plugin": "DISP-TR",
+      "artifactBytes": 5535232,
+      "verified": true
+    },
+    {
+      "plugin": "GRA-TR",
+      "artifactBytes": 5534208,
+      "verified": true
+    },
+    {
+      "plugin": "STRE-TR",
+      "artifactBytes": 6697472,
+      "verified": true
+    }
+  ]
+}

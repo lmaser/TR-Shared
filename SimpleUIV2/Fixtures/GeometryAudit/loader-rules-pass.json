@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "profile": "loader-rules",
+  "width": 480,
+  "height": 560,
+  "regions": [
+    {"id":"root","x":0,"y":0,"width":480,"height":560},
+    {"id":"task-tab-main","x":20,"y":68,"width":218,"height":36},
+    {"id":"task-tab-i-o","x":242,"y":68,"width":218,"height":36},
+    {"id":"loader-scope-previous","x":20,"y":110,"width":28,"height":18},
+    {"id":"loader-scope-next","x":164,"y":110,"width":28,"height":18},
+    {"id":"loader-visual-signature","x":20,"y":110,"width":440,"height":140},
+    {"id":"loader-task-viewport","x":20,"y":370,"width":440,"height":130},
+    {"id":"loader-global-scope-dock","x":20,"y":508,"width":440,"height":44},
+    {"id":"loader-enable","x":412,"y":116,"width":40,"height":24},
+    {"id":"loader-raw","x":356,"y":116,"width":50,"height":24}
+  ],
+  "rules": [
+    {"kind":"same-left","ids":["loader-visual-signature","loader-task-viewport"]},
+    {"kind":"same-right","ids":["loader-visual-signature","loader-task-viewport"]},
+    {"kind":"same-centre-y","ids":["loader-enable","loader-raw"]},
+    {"kind":"no-overlap","ids":["loader-enable","loader-raw"]},
+    {"kind":"exact-horizontal-inset","ids":["loader-global-scope-dock","root"],"value":20}
+  ]
+}

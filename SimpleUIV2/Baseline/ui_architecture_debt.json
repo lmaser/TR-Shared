@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "debt": {
+    "factory_calls_processor": {},
+    "processor_depends_on_ui_module": {},
+    "product_owns_common_style": {},
+    "shared_includes_product": {},
+    "ui_direct_parameter_store": {},
+    "view_calls_processor": {},
+    "view_includes_processor": {}
+  }
+}

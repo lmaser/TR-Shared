@@ -1,0 +1,2975 @@
+{
+  "schemaVersion": 2,
+  "plugins": [
+    {
+      "plugin": "FREQ-TR",
+      "source": {
+        "branch": "1.4c",
+        "processorHeader": "FREQ-TR/Source/PluginProcessor.h",
+        "processorSource": "FREQ-TR/Source/PluginProcessor.cpp"
+      },
+      "counts": {
+        "apvtsTotal": 60,
+        "musicalApvts": 60,
+        "uiLegacy": 0,
+        "retiredUi": 9,
+        "nonApvtsMusicalState": 2
+      },
+      "uiLegacyIds": [],
+      "retiredUiIds": [
+        "ui_color0",
+        "ui_color1",
+        "ui_color2",
+        "ui_color3",
+        "ui_fx_tail",
+        "ui_height",
+        "ui_io_fx",
+        "ui_palette",
+        "ui_width"
+      ],
+      "nonApvtsMusicalState": [
+        "midiDelayMs",
+        "midiPort"
+      ],
+      "parameters": [
+        {
+          "order": 0,
+          "symbol": "kParamFreq",
+          "id": "freq",
+          "name": "Frequency",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFreq, \"Frequency\", juce::NormalisableRange<float> (kFreqMin, kFreqMax, 0.0f, kFreqSkew), kFreqDefault));"
+        },
+        {
+          "order": 1,
+          "symbol": "kParamFreqSync",
+          "id": "freq_sync",
+          "name": "Freq Sync",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamFreqSync, \"Freq Sync\", getFreqSyncChoices(), kFreqSyncDefault));"
+        },
+        {
+          "order": 2,
+          "symbol": "kParamMod",
+          "id": "mod",
+          "name": "Mod",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamMod, \"Mod\", juce::NormalisableRange<float> (kModMin, kModMax, 0.0f, 1.0f), kModDefault));"
+        },
+        {
+          "order": 3,
+          "symbol": "kParamModHarm",
+          "id": "mod_harm",
+          "name": "Mod Harm",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> ( kParamModHarm, \"Mod Harm\", false));"
+        },
+        {
+          "order": 4,
+          "symbol": "kParamComb",
+          "id": "comb",
+          "name": "Comb",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamComb, \"Comb\", makeCombFrequencyRange(), kCombDefault));"
+        },
+        {
+          "order": 5,
+          "symbol": "kParamFeedback",
+          "id": "feedback",
+          "name": "Feedback",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFeedback, \"Feedback\", juce::NormalisableRange<float> (kFeedbackMin, kFeedbackMax, 0.0f, 1.0f), kFeedbackDefault));"
+        },
+        {
+          "order": 6,
+          "symbol": "kParamJitter",
+          "id": "jitter",
+          "name": "Jitter",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamJitter, \"Jitter\", juce::NormalisableRange<float> (kJitterMin, kJitterMax, 0.001f, 1.0f), kJitterDefault));"
+        },
+        {
+          "order": 7,
+          "symbol": "kParamEngine",
+          "id": "engine",
+          "name": "Engine",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamEngine, \"Engine\", juce::NormalisableRange<float> (kEngineMin, kEngineMax, 0.0f, 1.0f), kEngineDefault));"
+        },
+        {
+          "order": 8,
+          "symbol": "kParamEngineBias",
+          "id": "engine_bias",
+          "name": "Engine Bias",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamEngineBias, \"Engine Bias\", juce::NormalisableRange<float> (kEngineBiasMin, kEngineBiasMax, 0.01f, 1.0f), kEngineBiasDefault));"
+        },
+        {
+          "order": 9,
+          "symbol": "kParamEngineFocus",
+          "id": "engine_focus",
+          "name": "Engine Focus",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamEngineFocus, \"Engine Focus\", juce::NormalisableRange<float> (kEngineFocusMin, kEngineFocusMax, 0.01f, 1.0f), kEngineFocusDefault));"
+        },
+        {
+          "order": 10,
+          "symbol": "kParamWindow",
+          "id": "window",
+          "name": "Window",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamWindow, \"Window\", juce::NormalisableRange<float> ((float) kHilbertWindowMin, (float) kHilbertWindowMax, 1.0f, 1.0f), (float) kHilbertWindowDefault));"
+        },
+        {
+          "order": 11,
+          "symbol": "kParamMaxWindow",
+          "id": "max_window",
+          "name": "Max Window",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamMaxWindow, \"Max Window\", juce::NormalisableRange<float> ((float) kHilbertWindowMin, (float) kHilbertWindowMax, 1.0f, 1.0f), (float) kHilbertMaxWindowDefault, juce::AudioParameterFloatAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 12,
+          "symbol": "kParamHilbertMode",
+          "id": "hilbert_mode",
+          "name": "Hilbert Mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamHilbertMode, \"Hilbert Mode\", juce::StringArray { \"LINEAR\", \"ALLPASS\" }, (int) FreqShiftHilbertMode::linear));"
+        },
+        {
+          "order": 13,
+          "symbol": "kParamStyle",
+          "id": "style",
+          "name": "Style",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamStyle, \"Style\", juce::NormalisableRange<float> ((float) kStyleMin, (float) kStyleMax, 1.0f, 1.0f), kStyleDefault));"
+        },
+        {
+          "order": 14,
+          "symbol": "kParamHarm",
+          "id": "harm",
+          "name": "Harm",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamHarm, \"Harm\", juce::NormalisableRange<float> (kHarmMin, kHarmMax, 0.0f, 1.0f), kHarmDefault));"
+        },
+        {
+          "order": 15,
+          "symbol": "kParamPolarity",
+          "id": "polarity",
+          "name": "Polarity",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamPolarity, \"Polarity\", juce::NormalisableRange<float> (kPolarityMin, kPolarityMax, 0.0f, 1.0f), kPolarityDefault));"
+        },
+        {
+          "order": 16,
+          "symbol": "kParamMix",
+          "id": "mix",
+          "name": "Mix",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamMix, \"Mix\", juce::NormalisableRange<float> (kMixMin, kMixMax, 0.0f, 1.0f), kMixDefault));"
+        },
+        {
+          "order": 17,
+          "symbol": "kParamInput",
+          "id": "input",
+          "name": "Input",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamInput, \"Input\", makeGainFaderRange(), kInputDefault));"
+        },
+        {
+          "order": 18,
+          "symbol": "kParamOutput",
+          "id": "output",
+          "name": "Output",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamOutput, \"Output\", makeGainFaderRange(), kOutputDefault));"
+        },
+        {
+          "order": 19,
+          "symbol": "kParamSync",
+          "id": "sync",
+          "name": "Sync",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "control",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSync, \"Sync\", false));"
+        },
+        {
+          "order": 20,
+          "symbol": "kParamRetrig",
+          "id": "retrig",
+          "name": "Retrig",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamRetrig, \"Retrig\", false));"
+        },
+        {
+          "order": 21,
+          "symbol": "kParamMidi",
+          "id": "midi",
+          "name": "MIDI",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "control",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamMidi, \"MIDI\", false));"
+        },
+        {
+          "order": 22,
+          "symbol": "kParamAlign",
+          "id": "align",
+          "name": "Align",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> ( kParamAlign, \"Align\", true, juce::AudioParameterBoolAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 23,
+          "symbol": "kParamPdc",
+          "id": "pdc",
+          "name": "PDC",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> ( kParamPdc, \"PDC\", true, juce::AudioParameterBoolAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 24,
+          "symbol": "kParamSidechain",
+          "id": "sidechain",
+          "name": "Sidechain",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSidechain, \"Sidechain\", false));"
+        },
+        {
+          "order": 25,
+          "symbol": "kParamSidechainGain",
+          "id": "sidechain_gain",
+          "name": "Sidechain Gain",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainGain, \"Sidechain Gain\", makeGainFaderRange(), kSidechainGainDefault));"
+        },
+        {
+          "order": 26,
+          "symbol": "kParamSidechainSmooth",
+          "id": "sidechain_smooth",
+          "name": "Sidechain Smooth",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainSmooth, \"Sidechain Smooth\", juce::NormalisableRange<float> (kSidechainSmoothMin, kSidechainSmoothMax, 0.001f, 1.0f), kSidechainSmoothDefault));"
+        },
+        {
+          "order": 27,
+          "symbol": "kParamSidechainHp",
+          "id": "sidechain_hp",
+          "name": "Sidechain HP",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainHp, \"Sidechain HP\", juce::NormalisableRange<float> (kSidechainFilterFreqMin, kSidechainFilterFreqMax, 0.0f, 0.35f), kSidechainHpDefault));"
+        },
+        {
+          "order": 28,
+          "symbol": "kParamSidechainLp",
+          "id": "sidechain_lp",
+          "name": "Sidechain LP",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainLp, \"Sidechain LP\", juce::NormalisableRange<float> (kSidechainFilterFreqMin, kSidechainFilterFreqMax, 0.0f, 0.35f), kSidechainLpDefault));"
+        },
+        {
+          "order": 29,
+          "symbol": "kParamSidechainHpOn",
+          "id": "sidechain_hp_on",
+          "name": "Sidechain HP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSidechainHpOn, \"Sidechain HP On\", kSidechainHpOnDefault));"
+        },
+        {
+          "order": 30,
+          "symbol": "kParamSidechainLpOn",
+          "id": "sidechain_lp_on",
+          "name": "Sidechain LP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSidechainLpOn, \"Sidechain LP On\", kSidechainLpOnDefault));"
+        },
+        {
+          "order": 31,
+          "symbol": "kParamSidechainHpSlope",
+          "id": "sidechain_hp_slope",
+          "name": "Sidechain HP Slope",
+          "type": "Int",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterInt> (kParamSidechainHpSlope, \"Sidechain HP Slope\", kFilterSlopeMin, kFilterSlopeMax, kSidechainHpSlopeDefault));"
+        },
+        {
+          "order": 32,
+          "symbol": "kParamSidechainLpSlope",
+          "id": "sidechain_lp_slope",
+          "name": "Sidechain LP Slope",
+          "type": "Int",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterInt> (kParamSidechainLpSlope, \"Sidechain LP Slope\", kFilterSlopeMin, kFilterSlopeMax, kSidechainLpSlopeDefault));"
+        },
+        {
+          "order": 33,
+          "symbol": "kParamSidechainShadow",
+          "id": "sidechain_shadow",
+          "name": "Sidechain Shadow",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainShadow, \"Sidechain Shadow\", juce::NormalisableRange<float> (kSidechainShadowMin, kSidechainShadowMax, 0.0f, 1.0f), kSidechainShadowDefault));"
+        },
+        {
+          "order": 34,
+          "symbol": "kParamFilterHpFreq",
+          "id": "filter_hp_freq",
+          "name": "Filter HP Freq",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterHpFreq, \"Filter HP Freq\", juce::NormalisableRange<float> (kFilterFreqMin, kFilterFreqMax, 0.0f, 0.35f), kFilterHpFreqDefault));"
+        },
+        {
+          "order": 35,
+          "symbol": "kParamFilterLpFreq",
+          "id": "filter_lp_freq",
+          "name": "Filter LP Freq",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterLpFreq, \"Filter LP Freq\", juce::NormalisableRange<float> (kFilterFreqMin, kFilterFreqMax, 0.0f, 0.35f), kFilterLpFreqDefault));"
+        },
+        {
+          "order": 36,
+          "symbol": "kParamFilterHpSlope",
+          "id": "filter_hp_slope",
+          "name": "Filter HP Slope",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterHpSlope, \"Filter HP Slope\", juce::NormalisableRange<float> ((float) kFilterSlopeMin, (float) kFilterSlopeMax, 1.0f), (float) kFilterSlopeDefault));"
+        },
+        {
+          "order": 37,
+          "symbol": "kParamFilterLpSlope",
+          "id": "filter_lp_slope",
+          "name": "Filter LP Slope",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterLpSlope, \"Filter LP Slope\", juce::NormalisableRange<float> ((float) kFilterSlopeMin, (float) kFilterSlopeMax, 1.0f), (float) kFilterSlopeDefault));"
+        },
+        {
+          "order": 38,
+          "symbol": "kParamFilterHpOn",
+          "id": "filter_hp_on",
+          "name": "Filter HP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamFilterHpOn, \"Filter HP On\", false));"
+        },
+        {
+          "order": 39,
+          "symbol": "kParamFilterLpOn",
+          "id": "filter_lp_on",
+          "name": "Filter LP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamFilterLpOn, \"Filter LP On\", false));"
+        },
+        {
+          "order": 40,
+          "symbol": "kParamTilt",
+          "id": "tilt",
+          "name": "Tilt",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamTilt, \"Tilt\", juce::NormalisableRange<float> (kTiltMin, kTiltMax, 0.0f, 1.0f), kTiltDefault));"
+        },
+        {
+          "order": 41,
+          "symbol": "kParamPan",
+          "id": "pan",
+          "name": "Pan",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamPan, \"Pan\", juce::NormalisableRange<float> (kPanMin, kPanMax, 0.0f), kPanDefault));"
+        },
+        {
+          "order": 42,
+          "symbol": "kParamChaos",
+          "id": "chaos",
+          "name": "Chaos Filter",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamChaos, \"Chaos Filter\", false));"
+        },
+        {
+          "order": 43,
+          "symbol": "kParamChaosD",
+          "id": "chaos_d",
+          "name": "Chaos Delay",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamChaosD, \"Chaos Delay\", false));"
+        },
+        {
+          "order": 44,
+          "symbol": "kParamChaosAmt",
+          "id": "chaos_amt",
+          "name": "Chaos Amount",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosAmt, \"Chaos Amount\", juce::NormalisableRange<float> (kChaosAmtMin, kChaosAmtMax, 0.1f), kChaosAmtDefault));"
+        },
+        {
+          "order": 45,
+          "symbol": "kParamChaosSpd",
+          "id": "chaos_spd",
+          "name": "Chaos Speed",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosSpd, \"Chaos Speed\", juce::NormalisableRange<float> (kChaosSpdMin, kChaosSpdMax, 0.01f, 0.3f), kChaosSpdDefault));"
+        },
+        {
+          "order": 46,
+          "symbol": "kParamChaosAmtFilter",
+          "id": "chaos_amt_filter",
+          "name": "Chaos Amt Filter",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosAmtFilter, \"Chaos Amt Filter\", juce::NormalisableRange<float> (kChaosAmtMin, kChaosAmtMax, 0.1f), kChaosAmtDefault));"
+        },
+        {
+          "order": 47,
+          "symbol": "kParamChaosSpdFilter",
+          "id": "chaos_spd_filter",
+          "name": "Chaos Spd Filter",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosSpdFilter, \"Chaos Spd Filter\", juce::NormalisableRange<float> (kChaosSpdMin, kChaosSpdMax, 0.01f, 0.3f), kChaosSpdDefault));"
+        },
+        {
+          "order": 48,
+          "symbol": "kParamModeIn",
+          "id": "mode_in",
+          "name": "Mode In",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamModeIn, \"Mode In\", juce::StringArray { \"L+R\", \"M/S\", \"MID\", \"SIDE\" }, kModeInOutDefault));"
+        },
+        {
+          "order": 49,
+          "symbol": "kParamModeOut",
+          "id": "mode_out",
+          "name": "Mode Out",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamModeOut, \"Mode Out\", juce::StringArray { \"L+R\", \"M/S\", \"MID\", \"SIDE\" }, kModeInOutDefault));"
+        },
+        {
+          "order": 50,
+          "symbol": "kParamSumBus",
+          "id": "sum_bus",
+          "name": "Sum Bus",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamSumBus, \"Sum Bus\", juce::StringArray { \"ST\", u8\"\\u2192M\", u8\"\\u2192S\" }, kSumBusDefault));"
+        },
+        {
+          "order": 51,
+          "symbol": "kParamLimThreshold",
+          "id": "lim_threshold",
+          "name": "Lim Threshold",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamLimThreshold, \"Lim Threshold\", juce::NormalisableRange<float> (kLimThresholdMin, kLimThresholdMax, 0.1f), kLimThresholdDefault));"
+        },
+        {
+          "order": 52,
+          "symbol": "kParamLimMode",
+          "id": "lim_mode",
+          "name": "Lim Mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamLimMode, \"Lim Mode\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kLimModeDefault, juce::AudioParameterChoiceAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 53,
+          "symbol": "kParamLimQuality",
+          "id": "lim_quality",
+          "name": "Lim Quality",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamLimQuality, \"Lim Quality\", juce::StringArray { \"FAST\", \"CLEAN (GLOBAL)\", \"TRUE PEAK (GLOBAL)\" }, kLimQualityDefault, juce::AudioParameterChoiceAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 54,
+          "symbol": "kParamInvPol",
+          "id": "inv_pol",
+          "name": "Invert Polarity",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamInvPol, \"Invert Polarity\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kInvPolDefault));"
+        },
+        {
+          "order": 55,
+          "symbol": "kParamInvStr",
+          "id": "inv_str",
+          "name": "Invert Stereo",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamInvStr, \"Invert Stereo\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kInvStrDefault));"
+        },
+        {
+          "order": 56,
+          "symbol": "kParamMixMode",
+          "id": "mix_mode",
+          "name": "Mix Mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamMixMode, \"Mix Mode\", juce::StringArray { \"INSERT\", \"SEND\" }, kMixModeDefault));"
+        },
+        {
+          "order": 57,
+          "symbol": "kParamDryLevel",
+          "id": "dry_level",
+          "name": "Dry Level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamDryLevel, \"Dry Level\", 0.0f, 1.0f, kDryLevelDefault));"
+        },
+        {
+          "order": 58,
+          "symbol": "kParamWetLevel",
+          "id": "wet_level",
+          "name": "Wet Level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamWetLevel, \"Wet Level\", 0.0f, 1.0f, kWetLevelDefault));"
+        },
+        {
+          "order": 59,
+          "symbol": "kParamFilterPos",
+          "id": "filter_pos",
+          "name": "Filter Position",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamFilterPos, \"Filter Position\", juce::StringArray { juce::String::fromUTF8 (u8\"F\\u25bc T\\u25bc\"), juce::String::fromUTF8 (u8\"F\\u25b2 T\\u25b2\"), juce::String::fromUTF8 (u8\"F\\u25b2 T\\u25bc\"), juce::String::fromUTF8 (u8\"F\\u25bc T\\u25b2\") }, kFilterPosDefault));"
+        }
+      ]
+    },
+    {
+      "plugin": "DISP-TR",
+      "source": {
+        "branch": "1.4c",
+        "processorHeader": "DISP-TR/Source/PluginProcessor.h",
+        "processorSource": "DISP-TR/Source/PluginProcessor.cpp"
+      },
+      "counts": {
+        "apvtsTotal": 51,
+        "musicalApvts": 51,
+        "uiLegacy": 0,
+        "retiredUi": 9,
+        "nonApvtsMusicalState": 2
+      },
+      "uiLegacyIds": [],
+      "retiredUiIds": [
+        "ui_color0",
+        "ui_color1",
+        "ui_color2",
+        "ui_color3",
+        "ui_fx_tail",
+        "ui_height",
+        "ui_io_fx",
+        "ui_palette",
+        "ui_width"
+      ],
+      "nonApvtsMusicalState": [
+        "midiDelayMs",
+        "midiPort"
+      ],
+      "parameters": [
+        {
+          "order": 0,
+          "symbol": "kParamAmount",
+          "id": "amount",
+          "name": "Stages",
+          "type": "Int",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterInt> ( kParamAmount, \"Stages\", kAmountMin, kAmountMax, kAmountDefault));"
+        },
+        {
+          "order": 1,
+          "symbol": "kParamSeries",
+          "id": "series",
+          "name": "Series",
+          "type": "Int",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterInt> ( kParamSeries, \"Series\", kSeriesMin, kSeriesMax, kSeriesDefault));"
+        },
+        {
+          "order": 2,
+          "symbol": "kParamFreq",
+          "id": "freq",
+          "name": "Frequency",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFreq, \"Frequency\", juce::NormalisableRange<float> (kFreqMin, kFreqBaseMax, 0.0f, 0.35f), kFreqDefault));"
+        },
+        {
+          "order": 3,
+          "symbol": "kParamShape",
+          "id": "shape",
+          "name": "Shape",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamShape, \"Shape\", juce::NormalisableRange<float> (0.0f, 1.0f, 0.0f, 1.0f), kShapeDefault));"
+        },
+        {
+          "order": 4,
+          "symbol": "kParamJitter",
+          "id": "jitter",
+          "name": "Jitter",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamJitter, \"Jitter\", juce::NormalisableRange<float> (kJitterMin, kJitterMax, 0.001f), kJitterDefault));"
+        },
+        {
+          "order": 5,
+          "symbol": "kParamAlt",
+          "id": "alt",
+          "name": "Alt",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamAlt, \"Alt\", false));"
+        },
+        {
+          "order": 6,
+          "symbol": "kParamReverse",
+          "id": "reverse",
+          "name": "Reverse Dispersion",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "grain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamReverse, \"Reverse Dispersion\", false));"
+        },
+        {
+          "order": 7,
+          "symbol": "kParamFeedback",
+          "id": "feedback",
+          "name": "Feedback",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFeedback, \"Feedback\", juce::NormalisableRange<float> (kFeedbackMin, kFeedbackMax, 0.0f, 1.0f), kFeedbackDefault));"
+        },
+        {
+          "order": 8,
+          "symbol": "kParamMod",
+          "id": "mod",
+          "name": "Mod",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamMod, \"Mod\", juce::NormalisableRange<float> (0.0f, kModMax, 0.0f, 1.0f), kModDefault));"
+        },
+        {
+          "order": 9,
+          "symbol": "kParamModHarm",
+          "id": "mod_harm",
+          "name": "Mod Harm",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> ( kParamModHarm, \"Mod Harm\", false));"
+        },
+        {
+          "order": 10,
+          "symbol": "kParamMix",
+          "id": "mix",
+          "name": "Mix",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamMix, \"Mix\", juce::NormalisableRange<float> (0.0f, kMixMax, 0.0f, 1.0f), kMixDefault));"
+        },
+        {
+          "order": 11,
+          "symbol": "kParamTilt",
+          "id": "tilt",
+          "name": "Tilt",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamTilt, \"Tilt\", juce::NormalisableRange<float> (kTiltMin, kTiltMax, 0.01f), kTiltDefault));"
+        },
+        {
+          "order": 12,
+          "symbol": "kParamPan",
+          "id": "pan",
+          "name": "Pan",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamPan, \"Pan\", juce::NormalisableRange<float> (kPanMin, kPanMax, 0.01f), kPanDefault));"
+        },
+        {
+          "order": 13,
+          "symbol": "kParamInput",
+          "id": "input",
+          "name": "Input",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamInput, \"Input\", makeGainFaderRange(), kInputDefault));"
+        },
+        {
+          "order": 14,
+          "symbol": "kParamOutput",
+          "id": "output",
+          "name": "Output",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamOutput, \"Output\", makeGainFaderRange(), kOutputDefault));"
+        },
+        {
+          "order": 15,
+          "symbol": "kParamStyle",
+          "id": "style",
+          "name": "Style",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamStyle, \"Style\", juce::NormalisableRange<float> ((float) kStyleMin, (float) kStyleMax, 1.0f, 1.0f), kStyleDefault));"
+        },
+        {
+          "order": 16,
+          "symbol": "kParamMidi",
+          "id": "midi",
+          "name": "MIDI",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "control",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamMidi, \"MIDI\", false));"
+        },
+        {
+          "order": 17,
+          "symbol": "kParamSidechain",
+          "id": "sidechain",
+          "name": "Sidechain",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSidechain, \"Sidechain\", false));"
+        },
+        {
+          "order": 18,
+          "symbol": "kParamSidechainGain",
+          "id": "sidechain_gain",
+          "name": "Sidechain Gain",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainGain, \"Sidechain Gain\", makeGainFaderRange(), kSidechainGainDefault));"
+        },
+        {
+          "order": 19,
+          "symbol": "kParamSidechainSmooth",
+          "id": "sidechain_smooth",
+          "name": "Sidechain Smooth",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainSmooth, \"Sidechain Smooth\", juce::NormalisableRange<float> (kSidechainSmoothMin, kSidechainSmoothMax, 0.001f, 1.0f), kSidechainSmoothDefault));"
+        },
+        {
+          "order": 20,
+          "symbol": "kParamSidechainPol",
+          "id": "sidechain_pol",
+          "name": "Sidechain Pol",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainPol, \"Sidechain Pol\", juce::NormalisableRange<float> (kSidechainPolMin, kSidechainPolMax, 0.001f, 1.0f), kSidechainPolDefault));"
+        },
+        {
+          "order": 21,
+          "symbol": "kParamSidechainHp",
+          "id": "sidechain_hp",
+          "name": "Sidechain HP",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainHp, \"Sidechain HP\", juce::NormalisableRange<float> (kSidechainFilterFreqMin, kSidechainFilterFreqMax, 0.0f, 0.35f), kSidechainHpDefault));"
+        },
+        {
+          "order": 22,
+          "symbol": "kParamSidechainLp",
+          "id": "sidechain_lp",
+          "name": "Sidechain LP",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainLp, \"Sidechain LP\", juce::NormalisableRange<float> (kSidechainFilterFreqMin, kSidechainFilterFreqMax, 0.0f, 0.35f), kSidechainLpDefault));"
+        },
+        {
+          "order": 23,
+          "symbol": "kParamSidechainHpOn",
+          "id": "sidechain_hp_on",
+          "name": "Sidechain HP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSidechainHpOn, \"Sidechain HP On\", kSidechainHpOnDefault));"
+        },
+        {
+          "order": 24,
+          "symbol": "kParamSidechainLpOn",
+          "id": "sidechain_lp_on",
+          "name": "Sidechain LP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSidechainLpOn, \"Sidechain LP On\", kSidechainLpOnDefault));"
+        },
+        {
+          "order": 25,
+          "symbol": "kParamSidechainHpSlope",
+          "id": "sidechain_hp_slope",
+          "name": "Sidechain HP Slope",
+          "type": "Int",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterInt> (kParamSidechainHpSlope, \"Sidechain HP Slope\", kFilterSlopeMin, kFilterSlopeMax, kSidechainHpSlopeDefault));"
+        },
+        {
+          "order": 26,
+          "symbol": "kParamSidechainLpSlope",
+          "id": "sidechain_lp_slope",
+          "name": "Sidechain LP Slope",
+          "type": "Int",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterInt> (kParamSidechainLpSlope, \"Sidechain LP Slope\", kFilterSlopeMin, kFilterSlopeMax, kSidechainLpSlopeDefault));"
+        },
+        {
+          "order": 27,
+          "symbol": "kParamFilterHpFreq",
+          "id": "filter_hp_freq",
+          "name": "Filter HP Freq",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterHpFreq, \"Filter HP Freq\", juce::NormalisableRange<float> (kFilterFreqMin, kFilterFreqMax, 0.0f, 0.35f), kFilterHpFreqDefault));"
+        },
+        {
+          "order": 28,
+          "symbol": "kParamFilterLpFreq",
+          "id": "filter_lp_freq",
+          "name": "Filter LP Freq",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterLpFreq, \"Filter LP Freq\", juce::NormalisableRange<float> (kFilterFreqMin, kFilterFreqMax, 0.0f, 0.35f), kFilterLpFreqDefault));"
+        },
+        {
+          "order": 29,
+          "symbol": "kParamFilterHpSlope",
+          "id": "filter_hp_slope",
+          "name": "Filter HP Slope",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterHpSlope, \"Filter HP Slope\", juce::NormalisableRange<float> ((float) kFilterSlopeMin, (float) kFilterSlopeMax, 1.0f), (float) kFilterSlopeDefault));"
+        },
+        {
+          "order": 30,
+          "symbol": "kParamFilterLpSlope",
+          "id": "filter_lp_slope",
+          "name": "Filter LP Slope",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterLpSlope, \"Filter LP Slope\", juce::NormalisableRange<float> ((float) kFilterSlopeMin, (float) kFilterSlopeMax, 1.0f), (float) kFilterSlopeDefault));"
+        },
+        {
+          "order": 31,
+          "symbol": "kParamFilterHpOn",
+          "id": "filter_hp_on",
+          "name": "Filter HP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamFilterHpOn, \"Filter HP On\", false));"
+        },
+        {
+          "order": 32,
+          "symbol": "kParamFilterLpOn",
+          "id": "filter_lp_on",
+          "name": "Filter LP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamFilterLpOn, \"Filter LP On\", false));"
+        },
+        {
+          "order": 33,
+          "symbol": "kParamChaos",
+          "id": "chaos",
+          "name": "Chaos Filter",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamChaos, \"Chaos Filter\", false));"
+        },
+        {
+          "order": 34,
+          "symbol": "kParamChaosD",
+          "id": "chaos_d",
+          "name": "Chaos Delay",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamChaosD, \"Chaos Delay\", false));"
+        },
+        {
+          "order": 35,
+          "symbol": "kParamChaosAmt",
+          "id": "chaos_amt",
+          "name": "Chaos Amount",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosAmt, \"Chaos Amount\", juce::NormalisableRange<float> (kChaosAmtMin, kChaosAmtMax, 0.1f), kChaosAmtDefault));"
+        },
+        {
+          "order": 36,
+          "symbol": "kParamChaosSpd",
+          "id": "chaos_spd",
+          "name": "Chaos Speed",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosSpd, \"Chaos Speed\", juce::NormalisableRange<float> (kChaosSpdMin, kChaosSpdMax, 0.01f, 0.3f), kChaosSpdDefault));"
+        },
+        {
+          "order": 37,
+          "symbol": "kParamChaosAmtFilter",
+          "id": "chaos_amt_filter",
+          "name": "Chaos Amt Filter",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosAmtFilter, \"Chaos Amt Filter\", juce::NormalisableRange<float> (kChaosAmtMin, kChaosAmtMax, 0.1f), kChaosAmtDefault));"
+        },
+        {
+          "order": 38,
+          "symbol": "kParamChaosSpdFilter",
+          "id": "chaos_spd_filter",
+          "name": "Chaos Spd Filter",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosSpdFilter, \"Chaos Spd Filter\", juce::NormalisableRange<float> (kChaosSpdMin, kChaosSpdMax, 0.01f, 0.3f), kChaosSpdDefault));"
+        },
+        {
+          "order": 39,
+          "symbol": "kParamModeIn",
+          "id": "mode_in",
+          "name": "Mode In",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamModeIn, \"Mode In\", juce::StringArray { \"L+R\", \"M/S\", \"MID\", \"SIDE\" }, kModeInOutDefault));"
+        },
+        {
+          "order": 40,
+          "symbol": "kParamModeOut",
+          "id": "mode_out",
+          "name": "Mode Out",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamModeOut, \"Mode Out\", juce::StringArray { \"L+R\", \"M/S\", \"MID\", \"SIDE\" }, kModeInOutDefault));"
+        },
+        {
+          "order": 41,
+          "symbol": "kParamSumBus",
+          "id": "sum_bus",
+          "name": "Sum Bus",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamSumBus, \"Sum Bus\", juce::StringArray { \"ST\", juce::String::fromUTF8 (u8\"\\u2192M\"), juce::String::fromUTF8 (u8\"\\u2192S\") }, kSumBusDefault));"
+        },
+        {
+          "order": 42,
+          "symbol": "kParamInvPol",
+          "id": "inv_pol",
+          "name": "Invert Polarity",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamInvPol, \"Invert Polarity\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kInvPolDefault));"
+        },
+        {
+          "order": 43,
+          "symbol": "kParamInvStr",
+          "id": "inv_str",
+          "name": "Invert Stereo",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamInvStr, \"Invert Stereo\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kInvStrDefault));"
+        },
+        {
+          "order": 44,
+          "symbol": "kParamLimThreshold",
+          "id": "lim_threshold",
+          "name": "Lim Threshold",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamLimThreshold, \"Lim Threshold\", juce::NormalisableRange<float> (kLimThresholdMin, kLimThresholdMax, 0.1f), kLimThresholdDefault));"
+        },
+        {
+          "order": 45,
+          "symbol": "kParamLimMode",
+          "id": "lim_mode",
+          "name": "Lim Mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamLimMode, \"Lim Mode\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kLimModeDefault, juce::AudioParameterChoiceAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 46,
+          "symbol": "kParamLimQuality",
+          "id": "lim_quality",
+          "name": "Lim Quality",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamLimQuality, \"Lim Quality\", juce::StringArray { \"FAST\", \"CLEAN (GLOBAL)\", \"TRUE PEAK (GLOBAL)\" }, kLimQualityDefault, juce::AudioParameterChoiceAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 47,
+          "symbol": "kParamMixMode",
+          "id": "mix_mode",
+          "name": "Mix Mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamMixMode, \"Mix Mode\", juce::StringArray { \"INSERT\", \"SEND\" }, kMixModeDefault));"
+        },
+        {
+          "order": 48,
+          "symbol": "kParamDryLevel",
+          "id": "dry_level",
+          "name": "Dry Level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamDryLevel, \"Dry Level\", juce::NormalisableRange<float> (0.0f, 1.0f, 0.0f, 1.0f), kDryLevelDefault));"
+        },
+        {
+          "order": 49,
+          "symbol": "kParamWetLevel",
+          "id": "wet_level",
+          "name": "Wet Level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamWetLevel, \"Wet Level\", juce::NormalisableRange<float> (0.0f, 1.0f, 0.0f, 1.0f), kWetLevelDefault));"
+        },
+        {
+          "order": 50,
+          "symbol": "kParamFilterPos",
+          "id": "filter_pos",
+          "name": "Filter Position",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamFilterPos, \"Filter Position\", juce::StringArray { juce::String::fromUTF8 (u8\"F\\u25bc T\\u25bc\"), juce::String::fromUTF8 (u8\"F\\u25b2 T\\u25b2\"), juce::String::fromUTF8 (u8\"F\\u25b2 T\\u25bc\"), juce::String::fromUTF8 (u8\"F\\u25bc T\\u25b2\") }, kFilterPosDefault));"
+        }
+      ]
+    },
+    {
+      "plugin": "ECHO-TR",
+      "source": {
+        "branch": "1.4c",
+        "processorHeader": "ECHO-TR/Source/PluginProcessor.h",
+        "processorSource": "ECHO-TR/Source/PluginProcessor.cpp"
+      },
+      "counts": {
+        "apvtsTotal": 74,
+        "musicalApvts": 74,
+        "uiLegacy": 0,
+        "retiredUi": 9,
+        "nonApvtsMusicalState": 2
+      },
+      "uiLegacyIds": [],
+      "retiredUiIds": [
+        "ui_color0",
+        "ui_color1",
+        "ui_color2",
+        "ui_color3",
+        "ui_fx_tail",
+        "ui_height",
+        "ui_io_fx",
+        "ui_palette",
+        "ui_width"
+      ],
+      "nonApvtsMusicalState": [
+        "midiDelayMs",
+        "midiPort"
+      ],
+      "parameters": [
+        {
+          "order": 0,
+          "symbol": "kParamTimeMs",
+          "id": "time_ms",
+          "name": "Time",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamTimeMs, \"Time\", juce::NormalisableRange<float> (kTimeMsMin, kTimeMsMax, 0.0f, 0.25f), kTimeMsDefault));"
+        },
+        {
+          "order": 1,
+          "symbol": "kParamTimeSync",
+          "id": "time_sync",
+          "name": "Time Sync",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "control",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamTimeSync, \"Time Sync\", getTimeSyncChoices(), kTimeSyncDefault));"
+        },
+        {
+          "order": 2,
+          "symbol": "kParamMod",
+          "id": "mod",
+          "name": "Mod",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamMod, \"Mod\", juce::NormalisableRange<float> (kModMin, kModMax, 0.0f, 1.0f), kModDefault));"
+        },
+        {
+          "order": 3,
+          "symbol": "kParamModHarm",
+          "id": "mod_harm",
+          "name": "Mod Harm",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> ( kParamModHarm, \"Mod Harm\", false));"
+        },
+        {
+          "order": 4,
+          "symbol": "kParamFeedback",
+          "id": "feedback",
+          "name": "Feedback",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFeedback, \"Feedback\", juce::NormalisableRange<float> (kFeedbackMin, kFeedbackMax, 0.0f, 1.0f), kFeedbackDefault));"
+        },
+        {
+          "order": 5,
+          "symbol": "kParamEngine",
+          "id": "engine",
+          "name": "Model",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamEngine, \"Model\", juce::NormalisableRange<float> ((float) kEngineMin, (float) kEngineMax, 1.0f, 1.0f), (float) kEngineDefault));"
+        },
+        {
+          "order": 6,
+          "symbol": "kParamCleanDisp",
+          "id": "clean_disp",
+          "name": "Clean Disp",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamCleanDisp, \"Clean Disp\", juce::NormalisableRange<float> (kCleanDispMin, kCleanDispMax, 0.1f), kCleanDispDefault));"
+        },
+        {
+          "order": 7,
+          "symbol": "kParamCleanTail",
+          "id": "clean_tail",
+          "name": "Clean Tail Amount",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamCleanTail, \"Clean Tail Amount\", juce::NormalisableRange<float> (kCleanTailMin, kCleanTailMax, 0.1f), kCleanTailDefault));"
+        },
+        {
+          "order": 8,
+          "symbol": "kParamCleanTailSize",
+          "id": "clean_tail_size",
+          "name": "Clean Tail Size",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamCleanTailSize, \"Clean Tail Size\", juce::NormalisableRange<float> (kCleanTailSizeMin, kCleanTailSizeMax, 0.1f), kCleanTailSizeDefault));"
+        },
+        {
+          "order": 9,
+          "symbol": "kParamSat1Drive",
+          "id": "sat1_drive",
+          "name": "Sat1 Drive",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSat1Drive, \"Sat1 Drive\", juce::NormalisableRange<float> (kSatDriveMin, kSatDriveMax, 0.1f), kSatDriveDefault));"
+        },
+        {
+          "order": 10,
+          "symbol": "kParamSat1Grit",
+          "id": "sat1_grit",
+          "name": "Sat1 Grit",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSat1Grit, \"Sat1 Grit\", juce::NormalisableRange<float> (kSatGritMin, kSatGritMax, 0.1f), kSatGritDefault));"
+        },
+        {
+          "order": 11,
+          "symbol": "kParamSat1Age",
+          "id": "sat1_age",
+          "name": "Sat1 Age",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSat1Age, \"Sat1 Age\", juce::NormalisableRange<float> (kSatAgeMin, kSatAgeMax, 0.1f), kSatAgeDefault));"
+        },
+        {
+          "order": 12,
+          "symbol": "kParamSat2Drive",
+          "id": "sat2_drive",
+          "name": "Sat2 Drive",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSat2Drive, \"Sat2 Drive\", juce::NormalisableRange<float> (kSatDriveMin, kSatDriveMax, 0.1f), kSatDriveDefault));"
+        },
+        {
+          "order": 13,
+          "symbol": "kParamSat2Grit",
+          "id": "sat2_grit",
+          "name": "Sat2 Grit",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSat2Grit, \"Sat2 Grit\", juce::NormalisableRange<float> (kSatGritMin, kSatGritMax, 0.1f), kSatGritDefault));"
+        },
+        {
+          "order": 14,
+          "symbol": "kParamSat2Age",
+          "id": "sat2_age",
+          "name": "Sat2 Age",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSat2Age, \"Sat2 Age\", juce::NormalisableRange<float> (kSatAgeMin, kSatAgeMax, 0.1f), kSatAgeDefault));"
+        },
+        {
+          "order": 15,
+          "symbol": "kParamBandDrive",
+          "id": "band_drive",
+          "name": "Diffusion",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamBandDrive, \"Diffusion\", juce::NormalisableRange<float> (kSatDriveMin, kSatDriveMax, 0.1f), kSatDriveDefault));"
+        },
+        {
+          "order": 16,
+          "symbol": "kParamBandGrit",
+          "id": "band_grit",
+          "name": "Size",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamBandGrit, \"Size\", juce::NormalisableRange<float> (kSatGritMin, kSatGritMax, 0.1f), kSatGritDefault));"
+        },
+        {
+          "order": 17,
+          "symbol": "kParamBandAge",
+          "id": "band_age",
+          "name": "Decay",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamBandAge, \"Decay\", juce::NormalisableRange<float> (kSatAgeMin, kSatAgeMax, 0.1f), kSatAgeDefault));"
+        },
+        {
+          "order": 18,
+          "symbol": "kParamBandMotion",
+          "id": "band_motion",
+          "name": "Motion",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamBandMotion, \"Motion\", juce::NormalisableRange<float> (kBandMotionMin, kBandMotionMax, 0.1f), kBandMotionDefault));"
+        },
+        {
+          "order": 19,
+          "symbol": "kParamBandColor",
+          "id": "band_color",
+          "name": "Color",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamBandColor, \"Color\", juce::NormalisableRange<float> (kBandColorMin, kBandColorMax, 0.1f), kBandColorDefault));"
+        },
+        {
+          "order": 20,
+          "symbol": "kParamDuck",
+          "id": "duck",
+          "name": "Duck",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamDuck, \"Duck\", juce::NormalisableRange<float> (kDuckMin, kDuckMax, 1.0f), kDuckDefault));"
+        },
+        {
+          "order": 21,
+          "symbol": "kParamJitter",
+          "id": "jitter",
+          "name": "Jitter",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamJitter, \"Jitter\", juce::NormalisableRange<float> (kJitterMin, kJitterMax, 0.1f), kJitterDefault));"
+        },
+        {
+          "order": 22,
+          "symbol": "kParamMode",
+          "id": "mode",
+          "name": "Style",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamMode, \"Style\", juce::NormalisableRange<float> ((float)kModeMin, (float)kModeMax, 1.0f, 1.0f), kModeDefault));"
+        },
+        {
+          "order": 23,
+          "symbol": "kParamOffset",
+          "id": "offset",
+          "name": "Offset",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamOffset, \"Offset\", juce::NormalisableRange<float> (kOffsetMin, kOffsetMax, 0.001f, 0.25f), kOffsetDefault));"
+        },
+        {
+          "order": 24,
+          "symbol": "kParamReplicate",
+          "id": "replicate",
+          "name": "Replicate",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamReplicate, \"Replicate\", juce::NormalisableRange<float> (kReplicateMin, kReplicateMax, 0.1f), kReplicateDefault));"
+        },
+        {
+          "order": 25,
+          "symbol": "kParamInput",
+          "id": "input",
+          "name": "Input",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamInput, \"Input\", makeGainFaderRange(), kInputDefault));"
+        },
+        {
+          "order": 26,
+          "symbol": "kParamOutput",
+          "id": "output",
+          "name": "Output",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamOutput, \"Output\", makeGainFaderRange(), kOutputDefault));"
+        },
+        {
+          "order": 27,
+          "symbol": "kParamMix",
+          "id": "mix",
+          "name": "Mix",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamMix, \"Mix\", juce::NormalisableRange<float> (kMixMin, kMixMax, 0.0f, 1.0f), kMixDefault));"
+        },
+        {
+          "order": 28,
+          "symbol": "kParamSync",
+          "id": "sync",
+          "name": "Sync",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "control",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSync, \"Sync\", false));"
+        },
+        {
+          "order": 29,
+          "symbol": "kParamMidi",
+          "id": "midi",
+          "name": "MIDI",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "control",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamMidi, \"MIDI\", false));"
+        },
+        {
+          "order": 30,
+          "symbol": "kParamAutoFbk",
+          "id": "auto_fbk",
+          "name": "Env Fbk",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "envelope",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamAutoFbk, \"Env Fbk\", false));"
+        },
+        {
+          "order": 31,
+          "symbol": "kParamAutoFbkTau",
+          "id": "auto_fbk_tau",
+          "name": "Env Fbk Tau",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "envelope",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamAutoFbkTau, \"Env Fbk Tau\", juce::NormalisableRange<float> (kAutoFbkTauMin, kAutoFbkTauMax, 0.01f, 1.0f), kAutoFbkTauDefault));"
+        },
+        {
+          "order": 32,
+          "symbol": "kParamAutoFbkAtt",
+          "id": "auto_fbk_att",
+          "name": "Env Fbk Att",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "envelope",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamAutoFbkAtt, \"Env Fbk Att\", juce::NormalisableRange<float> (kAutoFbkAttMin, kAutoFbkAttMax, 0.01f, 1.0f), kAutoFbkAttDefault));"
+        },
+        {
+          "order": 33,
+          "symbol": "kParamReverse",
+          "id": "reverse",
+          "name": "Grain",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "grain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamReverse, \"Grain\", false));"
+        },
+        {
+          "order": 34,
+          "symbol": "kParamReverseSmooth",
+          "id": "reverse_smooth",
+          "name": "Grain Smooth",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "grain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamReverseSmooth, \"Grain Smooth\", juce::NormalisableRange<float> (kReverseSmoothMin, kReverseSmoothMax, 0.01f, 1.0f), kReverseSmoothDefault));"
+        },
+        {
+          "order": 35,
+          "symbol": "kParamGrainMode",
+          "id": "grain_mode",
+          "name": "Grain Mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "grain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamGrainMode, \"Grain Mode\", juce::StringArray { \"DIRECT\", \"RVS\" }, kGrainModeDefault));"
+        },
+        {
+          "order": 36,
+          "symbol": "kParamGrainSizeMs",
+          "id": "grain_size_ms",
+          "name": "Grain Size",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "grain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamGrainSizeMs, \"Grain Size\", juce::NormalisableRange<float> (kGrainSizeMsMin, kGrainSizeMsMax, 0.1f, 0.45f), kGrainSizeMsDefault));"
+        },
+        {
+          "order": 37,
+          "symbol": "kParamGrainPitchSt",
+          "id": "grain_pitch_st",
+          "name": "Grain Pitch",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "grain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamGrainPitchSt, \"Grain Pitch\", juce::NormalisableRange<float> (kGrainPitchStMin, kGrainPitchStMax, 0.01f), kGrainPitchStDefault));"
+        },
+        {
+          "order": 38,
+          "symbol": "kParamSidechain",
+          "id": "sidechain",
+          "name": "Sidechain",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSidechain, \"Sidechain\", false));"
+        },
+        {
+          "order": 39,
+          "symbol": "kParamSidechainGain",
+          "id": "sidechain_gain",
+          "name": "Sidechain Gain",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainGain, \"Sidechain Gain\", makeGainFaderRange(), kSidechainGainDefault));"
+        },
+        {
+          "order": 40,
+          "symbol": "kParamSidechainSmooth",
+          "id": "sidechain_smooth",
+          "name": "Sidechain Smooth",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainSmooth, \"Sidechain Smooth\", juce::NormalisableRange<float> (kSidechainSmoothMin, kSidechainSmoothMax, 0.001f, 1.0f), kSidechainSmoothDefault));"
+        },
+        {
+          "order": 41,
+          "symbol": "kParamSidechainPol",
+          "id": "sidechain_pol",
+          "name": "Sidechain Pol",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainPol, \"Sidechain Pol\", juce::NormalisableRange<float> (kSidechainPolMin, kSidechainPolMax, 0.001f, 1.0f), kSidechainPolDefault));"
+        },
+        {
+          "order": 42,
+          "symbol": "kParamSidechainHp",
+          "id": "sidechain_hp",
+          "name": "Sidechain HP",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainHp, \"Sidechain HP\", juce::NormalisableRange<float> (kSidechainFilterFreqMin, kSidechainFilterFreqMax, 0.0f, 0.35f), kSidechainHpDefault));"
+        },
+        {
+          "order": 43,
+          "symbol": "kParamSidechainLp",
+          "id": "sidechain_lp",
+          "name": "Sidechain LP",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainLp, \"Sidechain LP\", juce::NormalisableRange<float> (kSidechainFilterFreqMin, kSidechainFilterFreqMax, 0.0f, 0.35f), kSidechainLpDefault));"
+        },
+        {
+          "order": 44,
+          "symbol": "kParamSidechainHpOn",
+          "id": "sidechain_hp_on",
+          "name": "Sidechain HP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSidechainHpOn, \"Sidechain HP On\", kSidechainHpOnDefault));"
+        },
+        {
+          "order": 45,
+          "symbol": "kParamSidechainLpOn",
+          "id": "sidechain_lp_on",
+          "name": "Sidechain LP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSidechainLpOn, \"Sidechain LP On\", kSidechainLpOnDefault));"
+        },
+        {
+          "order": 46,
+          "symbol": "kParamSidechainHpSlope",
+          "id": "sidechain_hp_slope",
+          "name": "Sidechain HP Slope",
+          "type": "Int",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterInt> (kParamSidechainHpSlope, \"Sidechain HP Slope\", kFilterSlopeMin, kFilterSlopeMax, kSidechainHpSlopeDefault));"
+        },
+        {
+          "order": 47,
+          "symbol": "kParamSidechainLpSlope",
+          "id": "sidechain_lp_slope",
+          "name": "Sidechain LP Slope",
+          "type": "Int",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterInt> (kParamSidechainLpSlope, \"Sidechain LP Slope\", kFilterSlopeMin, kFilterSlopeMax, kSidechainLpSlopeDefault));"
+        },
+        {
+          "order": 48,
+          "symbol": "kParamFilterHpFreq",
+          "id": "filter_hp_freq",
+          "name": "Filter HP Freq",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterHpFreq, \"Filter HP Freq\", juce::NormalisableRange<float> (kFilterFreqMin, kFilterFreqMax, 0.01f, 0.35f), kFilterHpFreqDefault));"
+        },
+        {
+          "order": 49,
+          "symbol": "kParamFilterLpFreq",
+          "id": "filter_lp_freq",
+          "name": "Filter LP Freq",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterLpFreq, \"Filter LP Freq\", juce::NormalisableRange<float> (kFilterFreqMin, kFilterFreqMax, 0.01f, 0.35f), kFilterLpFreqDefault));"
+        },
+        {
+          "order": 50,
+          "symbol": "kParamFilterHpSlope",
+          "id": "filter_hp_slope",
+          "name": "Filter HP Slope",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterHpSlope, \"Filter HP Slope\", juce::NormalisableRange<float> ((float) kFilterSlopeMin, (float) kFilterSlopeMax, 1.0f), (float) kFilterSlopeDefault));"
+        },
+        {
+          "order": 51,
+          "symbol": "kParamFilterLpSlope",
+          "id": "filter_lp_slope",
+          "name": "Filter LP Slope",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterLpSlope, \"Filter LP Slope\", juce::NormalisableRange<float> ((float) kFilterSlopeMin, (float) kFilterSlopeMax, 1.0f), (float) kFilterSlopeDefault));"
+        },
+        {
+          "order": 52,
+          "symbol": "kParamFilterHpOn",
+          "id": "filter_hp_on",
+          "name": "Filter HP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamFilterHpOn, \"Filter HP On\", false));"
+        },
+        {
+          "order": 53,
+          "symbol": "kParamFilterLpOn",
+          "id": "filter_lp_on",
+          "name": "Filter LP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamFilterLpOn, \"Filter LP On\", false));"
+        },
+        {
+          "order": 54,
+          "symbol": "kParamTilt",
+          "id": "tilt",
+          "name": "Tilt",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamTilt, \"Tilt\", juce::NormalisableRange<float> (kTiltMin, kTiltMax, 0.01f), kTiltDefault));"
+        },
+        {
+          "order": 55,
+          "symbol": "kParamPan",
+          "id": "pan",
+          "name": "Pan",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamPan, \"Pan\", juce::NormalisableRange<float> (kPanMin, kPanMax, 0.01f), kPanDefault));"
+        },
+        {
+          "order": 56,
+          "symbol": "kParamChaos",
+          "id": "chaos",
+          "name": "Chaos Filter",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamChaos, \"Chaos Filter\", false));"
+        },
+        {
+          "order": 57,
+          "symbol": "kParamChaosD",
+          "id": "chaos_d",
+          "name": "Chaos Delay",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamChaosD, \"Chaos Delay\", false));"
+        },
+        {
+          "order": 58,
+          "symbol": "kParamChaosAmt",
+          "id": "chaos_amt",
+          "name": "Chaos Amount",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosAmt, \"Chaos Amount\", juce::NormalisableRange<float> (kChaosAmtMin, kChaosAmtMax, 0.1f), kChaosAmtDefault));"
+        },
+        {
+          "order": 59,
+          "symbol": "kParamChaosSpd",
+          "id": "chaos_spd",
+          "name": "Chaos Speed",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosSpd, \"Chaos Speed\", juce::NormalisableRange<float> (kChaosSpdMin, kChaosSpdMax, 0.01f, 0.3f), kChaosSpdDefault));"
+        },
+        {
+          "order": 60,
+          "symbol": "kParamChaosAmtFilter",
+          "id": "chaos_amt_filter",
+          "name": "Chaos Filter Amount",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosAmtFilter, \"Chaos Filter Amount\", juce::NormalisableRange<float> (kChaosAmtMin, kChaosAmtMax, 0.1f), kChaosAmtDefault));"
+        },
+        {
+          "order": 61,
+          "symbol": "kParamChaosSpdFilter",
+          "id": "chaos_spd_filter",
+          "name": "Chaos Filter Speed",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosSpdFilter, \"Chaos Filter Speed\", juce::NormalisableRange<float> (kChaosSpdMin, kChaosSpdMax, 0.01f, 0.3f), kChaosSpdDefault));"
+        },
+        {
+          "order": 62,
+          "symbol": "kParamModeIn",
+          "id": "mode_in",
+          "name": "Mode In",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamModeIn, \"Mode In\", juce::StringArray { \"L+R\", \"M/S\", \"MID\", \"SIDE\" }, kModeInOutDefault));"
+        },
+        {
+          "order": 63,
+          "symbol": "kParamModeOut",
+          "id": "mode_out",
+          "name": "Mode Out",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamModeOut, \"Mode Out\", juce::StringArray { \"L+R\", \"M/S\", \"MID\", \"SIDE\" }, kModeInOutDefault));"
+        },
+        {
+          "order": 64,
+          "symbol": "kParamSumBus",
+          "id": "sum_bus",
+          "name": "Sum Bus",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamSumBus, \"Sum Bus\", juce::StringArray { \"ST\", u8\"\\u2192M\", u8\"\\u2192S\" }, kSumBusDefault));"
+        },
+        {
+          "order": 65,
+          "symbol": "kParamLimThreshold",
+          "id": "lim_threshold",
+          "name": "Lim Threshold",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamLimThreshold, \"Lim Threshold\", juce::NormalisableRange<float> (kLimThresholdMin, kLimThresholdMax, 0.1f), kLimThresholdDefault));"
+        },
+        {
+          "order": 66,
+          "symbol": "kParamLimMode",
+          "id": "lim_mode",
+          "name": "Lim Mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamLimMode, \"Lim Mode\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kLimModeDefault, juce::AudioParameterChoiceAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 67,
+          "symbol": "kParamLimQuality",
+          "id": "lim_quality",
+          "name": "Lim Quality",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamLimQuality, \"Lim Quality\", juce::StringArray { \"FAST\", \"CLEAN (GLOBAL)\", \"TRUE PEAK (GLOBAL)\" }, kLimQualityDefault, juce::AudioParameterChoiceAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 68,
+          "symbol": "kParamInvPol",
+          "id": "inv_pol",
+          "name": "Invert Polarity",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamInvPol, \"Invert Polarity\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kInvPolDefault));"
+        },
+        {
+          "order": 69,
+          "symbol": "kParamInvStr",
+          "id": "inv_str",
+          "name": "Invert Stereo",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamInvStr, \"Invert Stereo\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kInvStrDefault));"
+        },
+        {
+          "order": 70,
+          "symbol": "kParamMixMode",
+          "id": "mix_mode",
+          "name": "Mix Mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamMixMode, \"Mix Mode\", juce::StringArray { \"INSERT\", \"SEND\" }, kMixModeDefault));"
+        },
+        {
+          "order": 71,
+          "symbol": "kParamDryLevel",
+          "id": "dry_level",
+          "name": "Dry Level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamDryLevel, \"Dry Level\", juce::NormalisableRange<float> (0.0f, 1.0f, 0.0f, 1.0f), kDryLevelDefault));"
+        },
+        {
+          "order": 72,
+          "symbol": "kParamWetLevel",
+          "id": "wet_level",
+          "name": "Wet Level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamWetLevel, \"Wet Level\", juce::NormalisableRange<float> (0.0f, 1.0f, 0.0f, 1.0f), kWetLevelDefault));"
+        },
+        {
+          "order": 73,
+          "symbol": "kParamFilterPos",
+          "id": "filter_pos",
+          "name": "Filter Position",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamFilterPos, \"Filter Position\", juce::StringArray { juce::String::fromUTF8 (u8\"F\\u25bc T\\u25bc\"), juce::String::fromUTF8 (u8\"F\\u25b2 T\\u25b2\"), juce::String::fromUTF8 (u8\"F\\u25b2 T\\u25bc\"), juce::String::fromUTF8 (u8\"F\\u25bc T\\u25b2\") }, kFilterPosDefault));"
+        }
+      ]
+    },
+    {
+      "plugin": "GRA-TR",
+      "source": {
+        "branch": "1.4c",
+        "processorHeader": "GRA-TR/Source/PluginProcessor.h",
+        "processorSource": "GRA-TR/Source/PluginProcessor.cpp"
+      },
+      "counts": {
+        "apvtsTotal": 44,
+        "musicalApvts": 44,
+        "uiLegacy": 0,
+        "retiredUi": 9,
+        "nonApvtsMusicalState": 4
+      },
+      "uiLegacyIds": [],
+      "retiredUiIds": [
+        "ui_color0",
+        "ui_color1",
+        "ui_color2",
+        "ui_color3",
+        "ui_fx_tail",
+        "ui_height",
+        "ui_io_fx",
+        "ui_palette",
+        "ui_width"
+      ],
+      "nonApvtsMusicalState": [
+        "autoDelayMs",
+        "midiDelayMs",
+        "midiPort",
+        "triggerDelayMs"
+      ],
+      "parameters": [
+        {
+          "order": 0,
+          "symbol": "kParamTimeMs",
+          "id": "time_ms",
+          "name": "Time",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamTimeMs, \"Time\", juce::NormalisableRange<float> (kTimeMsMin, kTimeMsMax, 0.0f, 0.25f), kTimeMsDefault));"
+        },
+        {
+          "order": 1,
+          "symbol": "kParamTimeSync",
+          "id": "time_sync",
+          "name": "Time Sync",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "control",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamTimeSync, \"Time Sync\", getTimeSyncChoices(), kTimeSyncDefault));"
+        },
+        {
+          "order": 2,
+          "symbol": "kParamMod",
+          "id": "mod",
+          "name": "Mod",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamMod, \"Mod\", juce::NormalisableRange<float> (kModMin, kModMax, 0.0f, 1.0f), kModDefault));"
+        },
+        {
+          "order": 3,
+          "symbol": "kParamModHarm",
+          "id": "mod_harm",
+          "name": "Mod Harm",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> ( kParamModHarm, \"Mod Harm\", false));"
+        },
+        {
+          "order": 4,
+          "symbol": "kParamPitch",
+          "id": "pitch",
+          "name": "Pitch",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamPitch, \"Pitch\", juce::NormalisableRange<float> (kPitchMin, kPitchMax, 0.01f, 1.0f), kPitchDefault));"
+        },
+        {
+          "order": 5,
+          "symbol": "kParamScan",
+          "id": "scan",
+          "name": "Scan",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamScan, \"Scan\", juce::NormalisableRange<float> (kScanMin, kScanMax, 0.001f, 1.0f), kScanDefault));"
+        },
+        {
+          "order": 6,
+          "symbol": "kParamSmooth",
+          "id": "smooth",
+          "name": "Smooth",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSmooth, \"Smooth\", juce::NormalisableRange<float> (kSmoothMin, kSmoothMax, 0.01f, 1.0f), kSmoothDefault));"
+        },
+        {
+          "order": 7,
+          "symbol": "kParamJitter",
+          "id": "jitter",
+          "name": "Jitter",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamJitter, \"Jitter\", juce::NormalisableRange<float> (kJitterMin, kJitterMax, 0.001f, 1.0f), kJitterDefault));"
+        },
+        {
+          "order": 8,
+          "symbol": "kParamMode",
+          "id": "mode",
+          "name": "Style",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamMode, \"Style\", juce::NormalisableRange<float> ((float) kModeMin, (float) kModeMax, 1.0f, 1.0f), kModeDefault));"
+        },
+        {
+          "order": 9,
+          "symbol": "kParamInput",
+          "id": "input",
+          "name": "Input",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamInput, \"Input\", makeGainFaderRange(), kInputDefault));"
+        },
+        {
+          "order": 10,
+          "symbol": "kParamOutput",
+          "id": "output",
+          "name": "Output",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamOutput, \"Output\", makeGainFaderRange(), kOutputDefault));"
+        },
+        {
+          "order": 11,
+          "symbol": "kParamMix",
+          "id": "mix",
+          "name": "Mix",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamMix, \"Mix\", juce::NormalisableRange<float> (kMixMin, kMixMax, 0.0f, 1.0f), kMixDefault));"
+        },
+        {
+          "order": 12,
+          "symbol": "kParamModeIn",
+          "id": "mode_in",
+          "name": "Mode In",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamModeIn, \"Mode In\", juce::StringArray { \"L+R\", \"M/S\", \"MID\", \"SIDE\" }, kModeInOutDefault));"
+        },
+        {
+          "order": 13,
+          "symbol": "kParamModeOut",
+          "id": "mode_out",
+          "name": "Mode Out",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamModeOut, \"Mode Out\", juce::StringArray { \"L+R\", \"M/S\", \"MID\", \"SIDE\" }, kModeInOutDefault));"
+        },
+        {
+          "order": 14,
+          "symbol": "kParamSumBus",
+          "id": "sum_bus",
+          "name": "Sum Bus",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamSumBus, \"Sum Bus\", juce::StringArray { \"ST\", u8\"\\u2192M\", u8\"\\u2192S\" }, kSumBusDefault));"
+        },
+        {
+          "order": 15,
+          "symbol": "kParamInvPol",
+          "id": "inv_pol",
+          "name": "Invert Polarity",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamInvPol, \"Invert Polarity\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kInvPolDefault));"
+        },
+        {
+          "order": 16,
+          "symbol": "kParamInvStr",
+          "id": "inv_str",
+          "name": "Invert Stereo",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamInvStr, \"Invert Stereo\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kInvStrDefault));"
+        },
+        {
+          "order": 17,
+          "symbol": "kParamMixMode",
+          "id": "mix_mode",
+          "name": "Mix Mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamMixMode, \"Mix Mode\", juce::StringArray { \"INSERT\", \"SEND\" }, kMixModeDefault));"
+        },
+        {
+          "order": 18,
+          "symbol": "kParamDryLevel",
+          "id": "dry_level",
+          "name": "Dry Level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamDryLevel, \"Dry Level\", juce::NormalisableRange<float> (0.0f, 1.0f, 0.01f), kDryLevelDefault));"
+        },
+        {
+          "order": 19,
+          "symbol": "kParamWetLevel",
+          "id": "wet_level",
+          "name": "Wet Level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamWetLevel, \"Wet Level\", juce::NormalisableRange<float> (0.0f, 1.0f, 0.01f), kWetLevelDefault));"
+        },
+        {
+          "order": 20,
+          "symbol": "kParamFilterPos",
+          "id": "filter_pos",
+          "name": "Filter Position",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamFilterPos, \"Filter Position\", juce::StringArray { juce::String::fromUTF8 (u8\"F\\u25bc T\\u25bc\"), juce::String::fromUTF8 (u8\"F\\u25b2 T\\u25b2\"), juce::String::fromUTF8 (u8\"F\\u25b2 T\\u25bc\"), juce::String::fromUTF8 (u8\"F\\u25bc T\\u25b2\") }, kFilterPosDefault));"
+        },
+        {
+          "order": 21,
+          "symbol": "kParamSync",
+          "id": "sync",
+          "name": "Sync",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "control",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSync, \"Sync\", false));"
+        },
+        {
+          "order": 22,
+          "symbol": "kParamMidi",
+          "id": "midi",
+          "name": "MIDI",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "control",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamMidi, \"MIDI\", false));"
+        },
+        {
+          "order": 23,
+          "symbol": "kParamAuto",
+          "id": "auto_grain",
+          "name": "Auto",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamAuto, \"Auto\", false));"
+        },
+        {
+          "order": 24,
+          "symbol": "kParamTrigger",
+          "id": "trigger",
+          "name": "Trigger",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamTrigger, \"Trigger\", false));"
+        },
+        {
+          "order": 25,
+          "symbol": "kParamReverse",
+          "id": "reverse",
+          "name": "Reverse",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "grain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamReverse, \"Reverse\", false));"
+        },
+        {
+          "order": 26,
+          "symbol": "kParamBackNForth",
+          "id": "bnf",
+          "name": "Back N Forth",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamBackNForth, \"Back N Forth\", false));"
+        },
+        {
+          "order": 27,
+          "symbol": "kParamFilterHpFreq",
+          "id": "filter_hp_freq",
+          "name": "Filter HP Freq",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterHpFreq, \"Filter HP Freq\", juce::NormalisableRange<float> (kFilterFreqMin, kFilterFreqMax, 0.01f, 0.35f), kFilterHpFreqDefault));"
+        },
+        {
+          "order": 28,
+          "symbol": "kParamFilterLpFreq",
+          "id": "filter_lp_freq",
+          "name": "Filter LP Freq",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterLpFreq, \"Filter LP Freq\", juce::NormalisableRange<float> (kFilterFreqMin, kFilterFreqMax, 0.01f, 0.35f), kFilterLpFreqDefault));"
+        },
+        {
+          "order": 29,
+          "symbol": "kParamFilterHpSlope",
+          "id": "filter_hp_slope",
+          "name": "Filter HP Slope",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterHpSlope, \"Filter HP Slope\", juce::NormalisableRange<float> ((float) kFilterSlopeMin, (float) kFilterSlopeMax, 1.0f), (float) kFilterSlopeDefault));"
+        },
+        {
+          "order": 30,
+          "symbol": "kParamFilterLpSlope",
+          "id": "filter_lp_slope",
+          "name": "Filter LP Slope",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterLpSlope, \"Filter LP Slope\", juce::NormalisableRange<float> ((float) kFilterSlopeMin, (float) kFilterSlopeMax, 1.0f), (float) kFilterSlopeDefault));"
+        },
+        {
+          "order": 31,
+          "symbol": "kParamFilterHpOn",
+          "id": "filter_hp_on",
+          "name": "Filter HP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamFilterHpOn, \"Filter HP On\", false));"
+        },
+        {
+          "order": 32,
+          "symbol": "kParamFilterLpOn",
+          "id": "filter_lp_on",
+          "name": "Filter LP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamFilterLpOn, \"Filter LP On\", false));"
+        },
+        {
+          "order": 33,
+          "symbol": "kParamTilt",
+          "id": "tilt",
+          "name": "Tilt",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamTilt, \"Tilt\", juce::NormalisableRange<float> (kTiltMin, kTiltMax, 0.01f), kTiltDefault));"
+        },
+        {
+          "order": 34,
+          "symbol": "kParamPan",
+          "id": "pan",
+          "name": "Pan",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamPan, \"Pan\", juce::NormalisableRange<float> (kPanMin, kPanMax, 0.01f), kPanDefault));"
+        },
+        {
+          "order": 35,
+          "symbol": "kParamChaos",
+          "id": "chaos",
+          "name": "Chaos Filter",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamChaos, \"Chaos Filter\", false));"
+        },
+        {
+          "order": 36,
+          "symbol": "kParamChaosD",
+          "id": "chaos_d",
+          "name": "Chaos Delay",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamChaosD, \"Chaos Delay\", false));"
+        },
+        {
+          "order": 37,
+          "symbol": "kParamChaosAmt",
+          "id": "chaos_amt",
+          "name": "Chaos Amount",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosAmt, \"Chaos Amount\", juce::NormalisableRange<float> (kChaosAmtMin, kChaosAmtMax, 0.1f), kChaosAmtDefault));"
+        },
+        {
+          "order": 38,
+          "symbol": "kParamChaosSpd",
+          "id": "chaos_spd",
+          "name": "Chaos Speed",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosSpd, \"Chaos Speed\", juce::NormalisableRange<float> (kChaosSpdMin, kChaosSpdMax, 0.01f, 0.3f), kChaosSpdDefault));"
+        },
+        {
+          "order": 39,
+          "symbol": "kParamChaosAmtFilter",
+          "id": "chaos_amt_filter",
+          "name": "Chaos Filter Amount",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosAmtFilter, \"Chaos Filter Amount\", juce::NormalisableRange<float> (kChaosAmtMin, kChaosAmtMax, 0.1f), kChaosAmtDefault));"
+        },
+        {
+          "order": 40,
+          "symbol": "kParamChaosSpdFilter",
+          "id": "chaos_spd_filter",
+          "name": "Chaos Filter Speed",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosSpdFilter, \"Chaos Filter Speed\", juce::NormalisableRange<float> (kChaosSpdMin, kChaosSpdMax, 0.01f, 0.3f), kChaosSpdDefault));"
+        },
+        {
+          "order": 41,
+          "symbol": "kParamLimThreshold",
+          "id": "lim_threshold",
+          "name": "Lim Threshold",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamLimThreshold, \"Lim Threshold\", juce::NormalisableRange<float> (kLimThresholdMin, kLimThresholdMax, 0.1f), kLimThresholdDefault));"
+        },
+        {
+          "order": 42,
+          "symbol": "kParamLimMode",
+          "id": "lim_mode",
+          "name": "Lim Mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamLimMode, \"Lim Mode\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kLimModeDefault, juce::AudioParameterChoiceAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 43,
+          "symbol": "kParamLimQuality",
+          "id": "lim_quality",
+          "name": "Lim Quality",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamLimQuality, \"Lim Quality\", juce::StringArray { \"FAST\", \"CLEAN (GLOBAL)\", \"TRUE PEAK (GLOBAL)\" }, kLimQualityDefault, juce::AudioParameterChoiceAttributes().withAutomatable (false)));"
+        }
+      ]
+    },
+    {
+      "plugin": "STRE-TR",
+      "source": {
+        "branch": "1.4c",
+        "processorHeader": "STRE-TR/Source/PluginProcessor.h",
+        "processorSource": "STRE-TR/Source/PluginProcessor.cpp"
+      },
+      "counts": {
+        "apvtsTotal": 51,
+        "musicalApvts": 51,
+        "uiLegacy": 0,
+        "retiredUi": 9,
+        "nonApvtsMusicalState": 5
+      },
+      "uiLegacyIds": [],
+      "retiredUiIds": [
+        "ui_color0",
+        "ui_color1",
+        "ui_color2",
+        "ui_color3",
+        "ui_fx_tail",
+        "ui_height",
+        "ui_io_fx",
+        "ui_palette",
+        "ui_width"
+      ],
+      "nonApvtsMusicalState": [
+        "fft1Window",
+        "fft2Window",
+        "grainWindow",
+        "stretchWindow",
+        "triggerDelayMs"
+      ],
+      "parameters": [
+        {
+          "order": 0,
+          "symbol": "kParamAmount",
+          "id": "amount",
+          "name": "Amount",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamAmount, \"Amount\", juce::NormalisableRange<float> (kAmountMin, kAmountMax, 0.01f, 1.0f), kAmountDefault));"
+        },
+        {
+          "order": 1,
+          "symbol": "kParamPitch",
+          "id": "pitch",
+          "name": "Pitch",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamPitch, \"Pitch\", juce::NormalisableRange<float> (kPitchMin, kPitchMax, 0.0f, 1.0f), kPitchDefault));"
+        },
+        {
+          "order": 2,
+          "symbol": "kParamGrain",
+          "id": "grain",
+          "name": "Grain",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "grain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamGrain, \"Grain\", juce::NormalisableRange<float> (kGrainMin, kGrainMax, 0.001f, 0.25f), kGrainDefault));"
+        },
+        {
+          "order": 3,
+          "symbol": "kParamEngine",
+          "id": "engine",
+          "name": "Engine",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamEngine, \"Engine\", juce::NormalisableRange<float> ((float) kEngineMin, (float) kEngineMax, 1.0f, 1.0f), kEngineDefault));"
+        },
+        {
+          "order": 4,
+          "symbol": "kParamWindow",
+          "id": "window",
+          "name": "Window",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamWindow, \"Window\", juce::NormalisableRange<float> ((float) kWindowMin, (float) kWindowMax, 1.0f, 0.5f), kWindowDefault));"
+        },
+        {
+          "order": 5,
+          "symbol": "kParamMaxWindow",
+          "id": "max_window",
+          "name": "Max Window",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamMaxWindow, \"Max Window\", juce::NormalisableRange<float> ((float) kFftWindowMin, (float) kWindowMax, 1.0f, 1.0f), (float) kFftMaxWindowDefault, juce::AudioParameterFloatAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 6,
+          "symbol": "kParamJitter",
+          "id": "jitter",
+          "name": "Jitter",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamJitter, \"Jitter\", juce::NormalisableRange<float> (kJitterMin, kJitterMax, 0.01f, 1.0f), kJitterDefault));"
+        },
+        {
+          "order": 7,
+          "symbol": "kParamStyle",
+          "id": "style",
+          "name": "Style",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamStyle, \"Style\", juce::NormalisableRange<float> ((float) kStyleMin, (float) kStyleMax, 1.0f, 1.0f), kStyleDefault));"
+        },
+        {
+          "order": 8,
+          "symbol": "kParamInput",
+          "id": "input",
+          "name": "Input",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamInput, \"Input\", makeGainFaderRange(), kInputDefault));"
+        },
+        {
+          "order": 9,
+          "symbol": "kParamOutput",
+          "id": "output",
+          "name": "Output",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamOutput, \"Output\", makeGainFaderRange(), kOutputDefault));"
+        },
+        {
+          "order": 10,
+          "symbol": "kParamMix",
+          "id": "mix",
+          "name": "Mix",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamMix, \"Mix\", juce::NormalisableRange<float> (kMixMin, kMixMax, 0.0f, 1.0f), kMixDefault));"
+        },
+        {
+          "order": 11,
+          "symbol": "kParamModeIn",
+          "id": "mode_in",
+          "name": "Mode In",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamModeIn, \"Mode In\", juce::StringArray { \"L+R\", \"M/S\", \"MID\", \"SIDE\" }, kModeInOutDefault));"
+        },
+        {
+          "order": 12,
+          "symbol": "kParamModeOut",
+          "id": "mode_out",
+          "name": "Mode Out",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamModeOut, \"Mode Out\", juce::StringArray { \"L+R\", \"M/S\", \"MID\", \"SIDE\" }, kModeInOutDefault));"
+        },
+        {
+          "order": 13,
+          "symbol": "kParamSumBus",
+          "id": "sum_bus",
+          "name": "Sum Bus",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamSumBus, \"Sum Bus\", juce::StringArray { \"ST\", u8\"\\u2192M\", u8\"\\u2192S\" }, kSumBusDefault));"
+        },
+        {
+          "order": 14,
+          "symbol": "kParamInvPol",
+          "id": "inv_pol",
+          "name": "Invert Polarity",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamInvPol, \"Invert Polarity\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kInvPolDefault));"
+        },
+        {
+          "order": 15,
+          "symbol": "kParamInvStr",
+          "id": "inv_str",
+          "name": "Invert Stereo",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "routing",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamInvStr, \"Invert Stereo\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kInvStrDefault));"
+        },
+        {
+          "order": 16,
+          "symbol": "kParamMixMode",
+          "id": "mix_mode",
+          "name": "Mix Mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamMixMode, \"Mix Mode\", juce::StringArray { \"INSERT\", \"SEND\" }, kMixModeDefault));"
+        },
+        {
+          "order": 17,
+          "symbol": "kParamDryLevel",
+          "id": "dry_level",
+          "name": "Dry Level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamDryLevel, \"Dry Level\", juce::NormalisableRange<float> (0.0f, 1.0f, 0.01f), kDryLevelDefault));"
+        },
+        {
+          "order": 18,
+          "symbol": "kParamWetLevel",
+          "id": "wet_level",
+          "name": "Wet Level",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "mix",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamWetLevel, \"Wet Level\", juce::NormalisableRange<float> (0.0f, 1.0f, 0.01f), kWetLevelDefault));"
+        },
+        {
+          "order": 19,
+          "symbol": "kParamFilterPos",
+          "id": "filter_pos",
+          "name": "Filter Position",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamFilterPos, \"Filter Position\", juce::StringArray { juce::String::fromUTF8 (u8\"F\\u25bc T\\u25bc\"), juce::String::fromUTF8 (u8\"F\\u25b2 T\\u25b2\"), juce::String::fromUTF8 (u8\"F\\u25b2 T\\u25bc\"), juce::String::fromUTF8 (u8\"F\\u25bc T\\u25b2\") }, kFilterPosDefault));"
+        },
+        {
+          "order": 20,
+          "symbol": "kParamReverse",
+          "id": "reverse",
+          "name": "Reverse",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "grain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamReverse, \"Reverse\", false));"
+        },
+        {
+          "order": 21,
+          "symbol": "kParamTrigger",
+          "id": "trigger",
+          "name": "Arm",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamTrigger, \"Arm\", false));"
+        },
+        {
+          "order": 22,
+          "symbol": "kParamSidechain",
+          "id": "sidechain",
+          "name": "Sidechain",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSidechain, \"Sidechain\", false));"
+        },
+        {
+          "order": 23,
+          "symbol": "kParamSidechainGain",
+          "id": "sidechain_gain",
+          "name": "Sidechain Gain",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainGain, \"Sidechain Gain\", makeGainFaderRange(), kSidechainGainDefault));"
+        },
+        {
+          "order": 24,
+          "symbol": "kParamSidechainSmooth",
+          "id": "sidechain_smooth",
+          "name": "Sidechain Smooth",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainSmooth, \"Sidechain Smooth\", juce::NormalisableRange<float> (kSidechainSmoothMin, kSidechainSmoothMax, 0.001f, 1.0f), kSidechainSmoothDefault));"
+        },
+        {
+          "order": 25,
+          "symbol": "kParamSidechainPol",
+          "id": "sidechain_pol",
+          "name": "Sidechain Pol",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainPol, \"Sidechain Pol\", juce::NormalisableRange<float> (kSidechainPolMin, kSidechainPolMax, 0.001f, 1.0f), kSidechainPolDefault));"
+        },
+        {
+          "order": 26,
+          "symbol": "kParamSidechainHp",
+          "id": "sidechain_hp",
+          "name": "Sidechain HP",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainHp, \"Sidechain HP\", juce::NormalisableRange<float> (kSidechainFilterFreqMin, kSidechainFilterFreqMax, 0.0f, 0.35f), kSidechainHpDefault));"
+        },
+        {
+          "order": 27,
+          "symbol": "kParamSidechainLp",
+          "id": "sidechain_lp",
+          "name": "Sidechain LP",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainLp, \"Sidechain LP\", juce::NormalisableRange<float> (kSidechainFilterFreqMin, kSidechainFilterFreqMax, 0.0f, 0.35f), kSidechainLpDefault));"
+        },
+        {
+          "order": 28,
+          "symbol": "kParamSidechainHpOn",
+          "id": "sidechain_hp_on",
+          "name": "Sidechain HP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSidechainHpOn, \"Sidechain HP On\", kSidechainHpOnDefault));"
+        },
+        {
+          "order": 29,
+          "symbol": "kParamSidechainLpOn",
+          "id": "sidechain_lp_on",
+          "name": "Sidechain LP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamSidechainLpOn, \"Sidechain LP On\", kSidechainLpOnDefault));"
+        },
+        {
+          "order": 30,
+          "symbol": "kParamSidechainHpSlope",
+          "id": "sidechain_hp_slope",
+          "name": "Sidechain HP Slope",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainHpSlope, \"Sidechain HP Slope\", juce::NormalisableRange<float> ((float) kFilterSlopeMin, (float) kFilterSlopeMax, 1.0f), (float) kSidechainHpSlopeDefault));"
+        },
+        {
+          "order": 31,
+          "symbol": "kParamSidechainLpSlope",
+          "id": "sidechain_lp_slope",
+          "name": "Sidechain LP Slope",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "sidechain",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamSidechainLpSlope, \"Sidechain LP Slope\", juce::NormalisableRange<float> ((float) kFilterSlopeMin, (float) kFilterSlopeMax, 1.0f), (float) kSidechainLpSlopeDefault));"
+        },
+        {
+          "order": 32,
+          "symbol": "kParamAlign",
+          "id": "align",
+          "name": "Align",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> ( kParamAlign, \"Align\", true, juce::AudioParameterBoolAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 33,
+          "symbol": "kParamPdc",
+          "id": "pdc",
+          "name": "PDC",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "core_or_plugin",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> ( kParamPdc, \"PDC\", true, juce::AudioParameterBoolAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 34,
+          "symbol": "kParamFilterHpFreq",
+          "id": "filter_hp_freq",
+          "name": "Filter HP Freq",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterHpFreq, \"Filter HP Freq\", juce::NormalisableRange<float> (kFilterFreqMin, kFilterFreqMax, 0.01f, 0.35f), kFilterHpFreqDefault));"
+        },
+        {
+          "order": 35,
+          "symbol": "kParamFilterLpFreq",
+          "id": "filter_lp_freq",
+          "name": "Filter LP Freq",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterLpFreq, \"Filter LP Freq\", juce::NormalisableRange<float> (kFilterFreqMin, kFilterFreqMax, 0.01f, 0.35f), kFilterLpFreqDefault));"
+        },
+        {
+          "order": 36,
+          "symbol": "kParamFilterHpSlope",
+          "id": "filter_hp_slope",
+          "name": "Filter HP Slope",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterHpSlope, \"Filter HP Slope\", juce::NormalisableRange<float> ((float) kFilterSlopeMin, (float) kFilterSlopeMax, 1.0f), (float) kFilterSlopeDefault));"
+        },
+        {
+          "order": 37,
+          "symbol": "kParamFilterLpSlope",
+          "id": "filter_lp_slope",
+          "name": "Filter LP Slope",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamFilterLpSlope, \"Filter LP Slope\", juce::NormalisableRange<float> ((float) kFilterSlopeMin, (float) kFilterSlopeMax, 1.0f), (float) kFilterSlopeDefault));"
+        },
+        {
+          "order": 38,
+          "symbol": "kParamFilterHpOn",
+          "id": "filter_hp_on",
+          "name": "Filter HP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamFilterHpOn, \"Filter HP On\", false));"
+        },
+        {
+          "order": 39,
+          "symbol": "kParamFilterLpOn",
+          "id": "filter_lp_on",
+          "name": "Filter LP On",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "filter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamFilterLpOn, \"Filter LP On\", false));"
+        },
+        {
+          "order": 40,
+          "symbol": "kParamTilt",
+          "id": "tilt",
+          "name": "Tilt",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamTilt, \"Tilt\", juce::NormalisableRange<float> (kTiltMin, kTiltMax, 0.01f), kTiltDefault));"
+        },
+        {
+          "order": 41,
+          "symbol": "kParamPan",
+          "id": "pan",
+          "name": "Pan",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "io",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamPan, \"Pan\", juce::NormalisableRange<float> (kPanMin, kPanMax, 0.01f), kPanDefault));"
+        },
+        {
+          "order": 42,
+          "symbol": "kParamChaos",
+          "id": "chaos",
+          "name": "Chaos Filter",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamChaos, \"Chaos Filter\", false));"
+        },
+        {
+          "order": 43,
+          "symbol": "kParamChaosD",
+          "id": "chaos_d",
+          "name": "Chaos Delay",
+          "type": "Bool",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterBool> (kParamChaosD, \"Chaos Delay\", false));"
+        },
+        {
+          "order": 44,
+          "symbol": "kParamChaosAmt",
+          "id": "chaos_amt",
+          "name": "Chaos Amount",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosAmt, \"Chaos Amount\", juce::NormalisableRange<float> (kChaosAmtMin, kChaosAmtMax, 0.1f), kChaosAmtDefault));"
+        },
+        {
+          "order": 45,
+          "symbol": "kParamChaosSpd",
+          "id": "chaos_spd",
+          "name": "Chaos Speed",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosSpd, \"Chaos Speed\", juce::NormalisableRange<float> (kChaosSpdMin, kChaosSpdMax, 0.01f, 0.3f), kChaosSpdDefault));"
+        },
+        {
+          "order": 46,
+          "symbol": "kParamChaosAmtFilter",
+          "id": "chaos_amt_filter",
+          "name": "Chaos Filter Amount",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosAmtFilter, \"Chaos Filter Amount\", juce::NormalisableRange<float> (kChaosAmtMin, kChaosAmtMax, 0.1f), kChaosAmtDefault));"
+        },
+        {
+          "order": 47,
+          "symbol": "kParamChaosSpdFilter",
+          "id": "chaos_spd_filter",
+          "name": "Chaos Filter Speed",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "chaos",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamChaosSpdFilter, \"Chaos Filter Speed\", juce::NormalisableRange<float> (kChaosSpdMin, kChaosSpdMax, 0.01f, 0.3f), kChaosSpdDefault));"
+        },
+        {
+          "order": 48,
+          "symbol": "kParamLimThreshold",
+          "id": "lim_threshold",
+          "name": "Lim Threshold",
+          "type": "Float",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterFloat> ( kParamLimThreshold, \"Lim Threshold\", juce::NormalisableRange<float> (kLimThresholdMin, kLimThresholdMax, 0.1f), kLimThresholdDefault));"
+        },
+        {
+          "order": 49,
+          "symbol": "kParamLimMode",
+          "id": "lim_mode",
+          "name": "Lim Mode",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamLimMode, \"Lim Mode\", juce::StringArray { \"NONE\", \"WET\", \"GLOBAL\" }, kLimModeDefault, juce::AudioParameterChoiceAttributes().withAutomatable (false)));"
+        },
+        {
+          "order": 50,
+          "symbol": "kParamLimQuality",
+          "id": "lim_quality",
+          "name": "Lim Quality",
+          "type": "Choice",
+          "classification": "musical_apvts",
+          "groupHint": "limiter",
+          "constructor": "params.push_back (std::make_unique<juce::AudioParameterChoice> ( kParamLimQuality, \"Lim Quality\", juce::StringArray { \"FAST\", \"CLEAN (GLOBAL)\", \"TRUE PEAK (GLOBAL)\" }, kLimQualityDefault, juce::AudioParameterChoiceAttributes().withAutomatable (false)));"
+        }
+      ]
+    }
+  ]
+}

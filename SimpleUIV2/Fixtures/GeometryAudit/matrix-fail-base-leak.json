@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "profile": "matrix-wide",
+  "width": 1040,
+  "height": 680,
+  "regions": [
+    { "id": "modulation-workspace", "x": 0, "y": 52, "width": 1040, "height": 628, "visible": true },
+    { "id": "macro-card-1", "x": 8, "y": 104, "width": 120, "height": 72, "visible": true },
+    { "id": "macro-card-2", "x": 136, "y": 104, "width": 120, "height": 72, "visible": true },
+    { "id": "matrix-route-list", "x": 0, "y": 180, "width": 1040, "height": 460, "visible": true },
+    { "id": "task-tab-main", "x": 20, "y": 68, "width": 202, "height": 36, "visible": true }
+  ]
+}
